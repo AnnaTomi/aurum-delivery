@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURUM — Доставка пиццы, суши и вок</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Верхняя панель -->
+    <header class="topbar">
+      <div class="topbar__title-group">
+        <span class="brand-kicker">AURUM · PIZZA · SUSHI · WOK</span>
+        <h1 class="page-title" id="pageTitle">Меню блюд</h1>
+      </div>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="openAiBtn" title="AI Шеф — подобрать блюдо" aria-label="Открыть AI Шефа">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12" />
+          </svg>
+        </button>
+        <button class="icon-btn icon-btn--cart" id="openCartBtn" title="Корзина" aria-label="Открыть корзину">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l-1 13H7L6 7z" />
+            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="cart-badge" id="cartBadge" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ЭКРАН 1: 3D-КАРУСЕЛЬ БЛЮД -->
+    <main class="screen screen--active" id="screenMenu">
+      <div class="controls-bar">
+        <label class="search-box">
+          <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input type="search" id="searchInput" placeholder="Поиск блюд или ингредиентов..." autocomplete="off" />
+        </label>
+
+        <div class="filter-pills" id="filterPills" role="tablist" aria-label="Категории меню">
+          <button class="pill pill--active" data-filter="all" role="tab" aria-selected="true">Все</button>
+          <button class="pill" data-filter="pizza" role="tab" aria-selected="false">Пицца</button>
+          <button class="pill" data-filter="sushi" role="tab" aria-selected="false">Роллы</button>
+          <button class="pill" data-filter="wok" role="tab" aria-selected="false">Вок</button>
+        </div>
+      </div>
+
+      <section class="carousel-stage" aria-label="Карусель блюд">
+        <div class="carousel-track" id="carouselTrack"></div>
+
+        <!-- Светящийся голографический подиум -->
+        <div class="holo-podium" aria-hidden="true">
+          <div class="holo-ring holo-ring--outer"></div>
+          <div class="holo-ring holo-ring--mid"></div>
+          <div class="holo-ring holo-ring--inner"></div>
+          <div class="holo-ring holo-ring--core"></div>
+        </div>
+
+        <div class="carousel-empty" id="carouselEmpty" hidden>
+          <p>По вашему запросу блюд не найдено.</p>
+          <button class="gold-outline-btn" id="resetFilterBtn">Показать всё меню</button>
+        </div>
+      </section>
+
+      <div class="carousel-nav" id="carouselNav">
+        <button class="nav-arrow" id="prevBtn" aria-label="Предыдущее блюдо">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <button class="nav-arrow" id="nextBtn" aria-label="Следующее блюдо">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- ЭКРАН 2: КАТЕГОРИИ И РЕАКТОР -->
+    <section class="screen" id="screenCategories" hidden>
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-card__label">Позиций</span>
+          <strong class="stat-card__value" id="statCount">6</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__label">Доставка</span>
+          <strong class="stat-card__value stat-card__value--gold">~35 мин</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__label">Бесплатно</span>
+          <strong class="stat-card__value stat-card__value--accent">от 990 ₽</strong>
+        </div>
+      </div>
+
+      <div class="reactor-hub">
+        <div class="reactor-visual" aria-hidden="true">
+          <div class="reactor-ring reactor-ring--1"></div>
+          <div class="reactor-ring reactor-ring--2"></div>
+          <div class="reactor-ring reactor-ring--3"></div>
+          <div class="reactor-core"></div>
+        </div>
+
+        <svg class="reactor-lines" viewBox="0 0 120 420" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 210 H36 V34 H120" />
+          <path d="M0 210 H44 V104 H120" />
+          <path d="M0 210 H52 V175 H120" />
+          <path d="M0 210 H52 V245 H120" />
+          <path d="M0 210 H44 V316 H120" />
+          <path d="M0 210 H36 V386 H120" />
+        </svg>
+
+        <div class="reactor-nodes">
+          <button class="node-btn" data-category-action="pizza">
+            <span class="node-btn__icon">🍕</span>
+            <span class="node-btn__text">Пицца на тонком тесте</span>
+          </button>
+          <button class="node-btn" data-category-action="sushi">
+            <span class="node-btn__icon">🍣</span>
+            <span class="node-btn__text">Роллы и суши</span>
+          </button>
+          <button class="node-btn" data-category-action="wok">
+            <span class="node-btn__icon">🥡</span>
+            <span class="node-btn__text">Вок и горячий рис</span>
+          </button>
+          <button class="node-btn" data-category-action="hit">
+            <span class="node-btn__icon">★</span>
+            <span class="node-btn__text">Хиты доставки</span>
+          </button>
+          <button class="node-btn" data-category-action="budget">
+            <span class="node-btn__icon">₽</span>
+            <span class="node-btn__text">Блюда до 550 ₽</span>
+          </button>
+          <button class="node-btn" data-category-action="delivery">
+            <span class="node-btn__icon">⏱</span>
+            <span class="node-btn__text">Условия и зоны доставки</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- НИЖНЕЕ ВЫДВИЖНОЕ МЕНЮ -->
+    <div class="dock-wrapper">
+      <button class="dock-orb" id="dockToggleBtn" aria-expanded="false" aria-label="Открыть навигацию">
+        <span class="dock-orb__ring"></span>
+        <span class="dock-orb__core"></span>
+      </button>
+
+      <nav class="dock-bar" id="dockBar" aria-label="Основная навигация">
+        <button class="dock-item dock-item--active" data-nav="menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="7" height="16" rx="2" />
+            <rect x="14" y="6" width="6" height="12" rx="2" />
+          </svg>
+          <span>Меню</span>
+        </button>
+        <button class="dock-item" data-nav="categories">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="12" r="4" />
+            <path d="M12 12h8M16 6h4M16 18h4" />
+          </svg>
+          <span>Разделы</span>
+        </button>
+        <button class="dock-item" data-nav="ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2" />
+          </svg>
+          <span>AI Шеф</span>
+        </button>
+        <button class="dock-item" data-nav="cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l-1 13H7L6 7z" />
+            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span>Корзина</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: AI ШЕФ -->
+  <div class="modal-backdrop" id="aiModal" hidden>
+    <div class="modal-card modal-card--ai" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+      <div class="modal-head">
+        <h2 id="aiModalTitle">AI Шеф</h2>
+        <button class="close-btn" data-close-modal="aiModal" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="ai-orb-stage">
+        <div class="ai-orb">
+          <div class="ai-orb__arc ai-orb__arc--1"></div>
+          <div class="ai-orb__arc ai-orb__arc--2"></div>
+          <div class="ai-orb__sphere"></div>
+        </div>
+        <p class="ai-status" id="aiStatusText">AI Шеф готов</p>
+        <p class="ai-subtitle" id="aiReplyText">Напишите, что хотите — например, «острое», «с лососем» или «сырное»</p>
+      </div>
+
+      <div class="ai-chips">
+        <button class="ai-chip" data-ai-prompt="Хочу что-то острое">Острое</button>
+        <button class="ai-chip" data-ai-prompt="Посоветуй с лососем">С лососем</button>
+        <button class="ai-chip" data-ai-prompt="Что-то сырное">Сырное</button>
+        <button class="ai-chip" data-ai-prompt="Сытный вок">Сытный вок</button>
+      </div>
+
+      <div class="ai-suggestion" id="aiSuggestion" hidden></div>
+
+      <form class="ai-form" id="aiForm">
+        <input type="text" id="aiInput" placeholder="Задайте вопрос" autocomplete="off" />
+        <button type="submit" class="ai-send-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m22 2-7 20-4-9-9-4z" />
+            <path d="M22 2 11 13" />
+          </svg>
+          <span>Отправить</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: КОРЗИНА -->
+  <div class="modal-backdrop" id="cartModal" hidden>
+    <div class="modal-card modal-card--cart" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+      <div class="modal-head">
+        <h2 id="cartModalTitle">Ваш заказ</h2>
+        <button class="close-btn" data-close-modal="cartModal" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="delivery-progress">
+        <div class="delivery-progress__text" id="deliveryProgressText">Добавьте блюда на 990 ₽ для бесплатной доставки</div>
+        <div class="delivery-progress__bar"><span id="deliveryProgressFill"></span></div>
+      </div>
+
+      <div class="cart-list" id="cartList"></div>
+
+      <div class="cart-footer" id="cartFooter">
+        <div class="cart-summary">
+          <div class="cart-summary__row">
+            <span>Доставка</span>
+            <span id="cartDeliveryFee">190 ₽</span>
+          </div>
+          <div class="cart-summary__row cart-summary__row--total">
+            <span>Итого</span>
+            <strong id="cartTotal">0 ₽</strong>
+          </div>
+        </div>
+
+        <form class="checkout-form" id="checkoutForm">
+          <input type="text" id="clientName" placeholder="Ваше имя" required />
+          <input type="tel" id="clientPhone" placeholder="Телефон" required />
+          <input type="text" id="clientAddress" placeholder="Адрес доставки (улица, дом, кв.)" required />
+          <button type="submit" class="gold-primary-btn">Оформить заказ</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: УСЛОВИЯ ДОСТАВКИ -->
+  <div class="modal-backdrop" id="deliveryModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="deliveryModalTitle">
+      <div class="modal-head">
+        <h2 id="deliveryModalTitle">Условия доставки</h2>
+        <button class="close-btn" data-close-modal="deliveryModal" aria-label="Закрыть">×</button>
+      </div>
+      <div class="delivery-info">
+        <div class="delivery-info__item">
+          <strong>Время доставки</strong>
+          <p>От 30 до 45 минут. Пицца и вок приезжают в термосумках горячими.</p>
+        </div>
+        <div class="delivery-info__item">
+          <strong>Стоимость</strong>
+          <p>Бесплатно при заказе от 990 ₽. При сумме меньше — 190 ₽.</p>
+        </div>
+        <div class="delivery-info__item">
+          <strong>Режим работы</strong>
+          <p>Ежедневно с 10:00 до 02:00.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
