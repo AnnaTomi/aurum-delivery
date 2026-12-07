@@ -5,7 +5,8 @@ const MENU_ITEMS = [
     category: 'pizza',
     categoryLabel: 'Пицца · 32 см',
     weight: '620 г',
-    kcal: '268 ккал',
+    kcal: '≈ 287,5 ккал / 100 г',
+    macros: 'Б 11,3 · Ж 13,1 · У 29 г',
     deliveryTime: '~35 мин',
     price: 540,
     badge: 'Хит',
@@ -20,7 +21,8 @@ const MENU_ITEMS = [
     category: 'pizza',
     categoryLabel: 'Пицца · 32 см',
     weight: '590 г',
-    kcal: '285 ккал',
+    kcal: '≈ 265,1 ккал / 100 г',
+    macros: 'Б 11,5 · Ж 8,8 · У 33,2 г',
     deliveryTime: '~35 мин',
     price: 620,
     badge: 'Нежная',
@@ -35,7 +37,8 @@ const MENU_ITEMS = [
     category: 'pizza',
     categoryLabel: 'Пицца · 32 см',
     weight: '560 г',
-    kcal: '230 ккал',
+    kcal: '≈ 235 ккал / 100 г',
+    macros: 'Б 9,8 · Ж 7,6 · У 30,5 г',
     deliveryTime: '~30 мин',
     price: 460,
     badge: 'До 550 ₽',
@@ -50,7 +53,8 @@ const MENU_ITEMS = [
     category: 'pizza',
     categoryLabel: 'Пицца · 32 см',
     weight: '680 г',
-    kcal: '295 ккал',
+    kcal: '≈ 257,8 ккал / 100 г',
+    macros: 'Б 11,3 · Ж 9,6 · У 29,7 г',
     deliveryTime: '~35 мин',
     price: 690,
     badge: 'Сытная',
@@ -65,7 +69,8 @@ const MENU_ITEMS = [
     category: 'sushi',
     categoryLabel: 'Роллы · 8 шт.',
     weight: '270 г',
-    kcal: '215 ккал',
+    kcal: '≈ 168 ккал / 100 г',
+    macros: 'Б 6,2 · Ж 7,7 · У 18,5 г',
     deliveryTime: '~30 мин',
     price: 590,
     badge: 'Хит',
@@ -80,7 +85,8 @@ const MENU_ITEMS = [
     category: 'sushi',
     categoryLabel: 'Роллы · 8 шт.',
     weight: '295 г',
-    kcal: '245 ккал',
+    kcal: '≈ 193,3 ккал / 100 г',
+    macros: 'Б 4,6 · Ж 5,9 · У 30,6 г',
     deliveryTime: '~35 мин',
     price: 520,
     badge: 'Хруст',
@@ -95,7 +101,8 @@ const MENU_ITEMS = [
     category: 'sushi',
     categoryLabel: 'Роллы · 8 шт.',
     weight: '285 г',
-    kcal: '250 ккал',
+    kcal: '≈ 173,8 ккал / 100 г',
+    macros: 'Б 5,2 · Ж 7,4 · У 21,6 г',
     deliveryTime: '~35 мин',
     price: 680,
     badge: 'Премиум',
@@ -110,7 +117,8 @@ const MENU_ITEMS = [
     category: 'sushi',
     categoryLabel: 'Роллы · 8 шт.',
     weight: '260 г',
-    kcal: '220 ккал',
+    kcal: '≈ 206,8 ккал / 100 г',
+    macros: 'Б 6,4 · Ж 12,7 · У 16,8 г',
     deliveryTime: '~30 мин',
     price: 540,
     badge: 'Острое',
@@ -125,7 +133,8 @@ const MENU_ITEMS = [
     category: 'wok',
     categoryLabel: 'Вок · Коробочка',
     weight: '340 г',
-    kcal: '195 ккал',
+    kcal: '≈ 185,6 ккал / 100 г',
+    macros: 'Б 6,9 · Ж 5,9 · У 26,1 г',
     deliveryTime: '~30 мин',
     price: 450,
     badge: 'Хит',
@@ -140,7 +149,8 @@ const MENU_ITEMS = [
     category: 'wok',
     categoryLabel: 'Вок · Рис',
     weight: '330 г',
-    kcal: '210 ккал',
+    kcal: '≈ 217 ккал / 100 г',
+    macros: 'Б 9 · Ж 7 · У 29 г',
     deliveryTime: '~35 мин',
     price: 530,
     badge: 'До 550 ₽',
@@ -155,7 +165,8 @@ const MENU_ITEMS = [
     category: 'wok',
     categoryLabel: 'Вок · Стеклянная лапша',
     weight: '350 г',
-    kcal: '225 ккал',
+    kcal: '≈ 122,6 ккал / 100 г',
+    macros: 'Б 4,2 · Ж 5,8 · У 13,3 г',
     deliveryTime: '~35 мин',
     price: 510,
     badge: 'Острое',
@@ -170,7 +181,8 @@ const MENU_ITEMS = [
     category: 'combo',
     categoryLabel: 'Сет · Пицца + Роллы',
     weight: '890 г',
-    kcal: '250 ккал',
+    kcal: '≈ 251,2 ккал / 100 г',
+    macros: 'Б 9,8 · Ж 11,5 · У 25,8 г',
     deliveryTime: '~35 мин',
     price: 950,
     badge: 'Выгода 18%',
@@ -185,7 +197,8 @@ const MENU_ITEMS = [
     category: 'combo',
     categoryLabel: 'Сет · 24 ролла',
     weight: '830 г',
-    kcal: '230 ккал',
+    kcal: '≈ 178,7 ккал / 100 г',
+    macros: 'Б 5,3 · Ж 7 · У 23,7 г',
     deliveryTime: '~40 мин',
     price: 1490,
     badge: 'На компанию',
@@ -200,7 +213,8 @@ const MENU_ITEMS = [
     category: 'combo',
     categoryLabel: 'Сет · 2 вока',
     weight: '670 г',
-    kcal: '205 ккал',
+    kcal: '≈ 201,1 ккал / 100 г',
+    macros: 'Б 7,9 · Ж 6,5 · У 27,5 г',
     deliveryTime: '~30 мин',
     price: 860,
     badge: 'Выгода 12%',
@@ -215,14 +229,15 @@ const MENU_ITEMS = [
     category: 'drink',
     categoryLabel: 'Напиток · 0.5 л',
     weight: '500 мл',
-    kcal: '42 ккал',
+    kcal: '≈ 43,2 ккал / 100 г',
+    macros: 'Б 0,2 · Ж 0,8 · У 8,8 г',
     deliveryTime: '~30 мин',
     price: 190,
     badge: 'Свежий',
     isHit: false,
     tags: ['напиток', 'морс', 'облепиха', 'до 550'],
     description: 'Натуральный домашний морс из спелой облепихи с лёгкой медовой сладостью.',
-    emoji: '🍹',
+    image: 'images/drink-sea-buckthorn.webp',
   },
   {
     id: 'drink-yuzu-mint',
@@ -230,14 +245,15 @@ const MENU_ITEMS = [
     category: 'drink',
     categoryLabel: 'Напиток · 0.5 л',
     weight: '500 мл',
-    kcal: '38 ккал',
+    kcal: '≈ 31 ккал / 100 г',
+    macros: 'Б 0 · Ж н/д · У 7,7 г',
     deliveryTime: '~30 мин',
     price: 220,
     badge: 'Освежает',
     isHit: false,
     tags: ['напиток', 'лимонад', 'юдзу', 'мята', 'до 550'],
     description: 'Японский цитрус юдзу, свежая мята и газированная вода — идеально к роллам и пицце.',
-    emoji: '🍋',
+    image: 'images/drink-yuzu-mint.webp',
   },
 ];
 
@@ -264,9 +280,6 @@ const els = {
   catalogEmpty: document.getElementById('catalogEmpty'),
   resetFilterBtn: document.getElementById('resetFilterBtn'),
   statCount: document.getElementById('statCount'),
-  dockWrapper: document.querySelector('.dock-wrapper'),
-  dockToggleBtn: document.getElementById('dockToggleBtn'),
-  dockBar: document.getElementById('dockBar'),
   cartBadge: document.getElementById('cartBadge'),
   openAiBtn: document.getElementById('openAiBtn'),
   heroAiBtn: document.getElementById('heroAiBtn'),
@@ -319,11 +332,12 @@ function renderCarousel() {
       <div>
         <div class="dish-card__media">
           <img src="${item.image}" alt="${item.name}" loading="lazy" />
-          <span class="dish-card__badge">${item.badge}</span>
+          <svg class="serving-dome" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" stroke-width="1"/><path d="M20 60a30 30 0 0 1 60 0M17 61h66M21 66h58M50 30v-4" stroke-width="3"/><circle cx="50" cy="25" r="1.5"/></svg>
+          <button type="button" class="photo-switch" aria-pressed="false">Эмблема</button>
         </div>
         <h3 class="dish-card__name">${item.name}</h3>
         <p class="dish-card__meta">${item.categoryLabel} · ${item.kcal}</p>
-        <p class="dish-card__desc">${item.description}</p>
+
       </div>
       <div>
         <div class="dish-card__specs">
@@ -336,6 +350,11 @@ function renderCarousel() {
     `;
 
     card.addEventListener('click', (e) => {
+      if (e.target.closest('.photo-switch')) {
+        card.classList.toggle('show-emblem');
+        updateCarouselPositions();
+        return;
+      }
       const addBtn = e.target.closest('[data-add-id]');
       if (addBtn) {
         e.stopPropagation();
@@ -382,25 +401,23 @@ function updateCarouselPositions() {
     const abs = Math.abs(offset);
     const isActive = offset === 0;
     card.classList.toggle('dish-card--active', isActive);
+    if (!isActive) card.classList.remove('show-emblem');
+    card.querySelector('.photo-switch').setAttribute('aria-pressed',String(card.classList.contains('show-emblem')));
+    card.querySelector('.photo-switch').textContent = card.classList.contains('show-emblem') ? 'Фото блюда' : 'Эмблема';
+    card.querySelector('.add-cart-btn').tabIndex = isActive ? 0 : -1;
 
-    if (abs > 2) {
-      card.style.opacity = '0';
-      card.style.pointerEvents = 'none';
-      card.style.transform = `translateX(calc(-50% + ${offset * stepX}px)) scale(0.65)`;
-      card.style.zIndex = '0';
-      return;
-    }
-
-    const translateX = offset * stepX;
-    const scale = isActive ? 1 : abs === 1 ? 0.84 : 0.72;
-    const rotateY = offset * -18;
-    const translateZ = isActive ? 40 : -70 * abs;
-
-    card.style.opacity = isActive ? '1' : abs === 1 ? '0.82' : '0.22';
-    card.style.filter = isActive ? 'none' : 'brightness(0.75)';
-    card.style.pointerEvents = 'auto';
+    const previousOffset = Number(card.dataset.offset);
+    const wrapped = Math.abs(previousOffset - offset) > total / 2;
+    card.style.transitionDuration = wrapped ? '0s' : '';
+    card.dataset.offset = String(offset);
+    const visible = abs <= 1;
+    const distance = Math.sign(offset) * Math.min(abs, 2) * stepX;
+    card.style.opacity = isActive ? '1' : visible ? '0.72' : '0';
+    card.style.pointerEvents = visible ? 'auto' : 'none';
     card.style.zIndex = String(10 - abs);
-    card.style.transform = `translateX(calc(-50% + ${translateX}px)) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+    card.style.left = Math.round((els.carouselTrack.clientWidth - card.offsetWidth) / 2) + 'px';
+    card.style.transform = isActive ? 'none' :
+      `translateX(${distance}px) perspective(1000px) rotateY(${Math.sign(offset) * -10}deg) scale(0.90)`;
   });
 
   dots.forEach((dot, index) => {
@@ -458,6 +475,7 @@ function renderCatalog() {
         </div>
         <h3 class="menu-card__title">${item.name}</h3>
         <p class="menu-card__meta">${item.categoryLabel} · ${item.weight}</p>
+        <p class="nutrition-line">${item.kcal}<br>${item.macros}</p>
         <p class="menu-card__desc">${item.description}</p>
       </div>
       <div class="menu-card__bottom">
@@ -585,6 +603,7 @@ function updateCartUI() {
 
 function openModal(modal) {
   modal.hidden = false;
+  if (modal === els.aiModal && !els.aiSuggestion.childElementCount) runAiChef('до 550 ₽');
 }
 
 function closeModal(modal) {
@@ -595,10 +614,28 @@ function runAiChef(promptText) {
   const q = promptText.trim().toLowerCase();
   if (!q) return;
 
+  const infoItem = MENU_ITEMS.find(item => q.includes(item.name.toLowerCase()));
+  function answer(title, text) {
+    els.aiStatusText.textContent = title;
+    els.aiReplyText.textContent = text;
+    els.aiSuggestion.innerHTML = '';
+    els.aiSuggestion.hidden = true;
+  }
+  if (/доставк|привез/.test(q)) {
+    answer('Доставка по Казани','Центр и набережная — бесплатно от 990 ₽, спальные районы — от 1 290 ₽ после скидки. Ниже порога — 190 ₽. Ориентир по времени — 30–45 минут');
+    return;
+  }
+  if (/кбжу|калори|состав|ингредиент/.test(q)) {
+    if (infoItem) answer(infoItem.name, infoItem.description+' Ориентир: '+infoItem.kcal+' · '+infoItem.macros);
+    else answer('О каком блюде рассказать?', 'Напишите название из меню, например «Состав Пепперони»');
+    return;
+  }
   const budgetMatch = q.match(/(?:до|бюджет(?:ом)?|не дороже|не больше)\s*(\d+(?:[ \u00a0]\d{3})*)/u)
     || q.match(/(\d+(?:[ \u00a0]\d{3})*)\s*(?:₽|руб)/u);
   const ceiling = budgetMatch ? Number(budgetMatch[1].replace(/\s/g, '')) : Infinity;
   const noFish = /без\s+(рыб|лосос)|не ем рыбу/u.test(q);
+  const noMeat = /без\s+мяса|вегетариан/u.test(q);
+  const mild = /неостр|не\s+остр|без\s+остр/u.test(q);
   const tastes = [
     [/компан|комбо|сет/u, item => item.category === 'combo'],
     [/напит|пить|лимонад|морс/u, item => item.category === 'drink'],
@@ -612,10 +649,16 @@ function runAiChef(promptText) {
     [/кревет|морепродукт|рис/u, item => item.id === 'tyahan-seafood']
   ];
   const positiveQuery = q.replace(/без\s+(?:рыб\S*|лосос\S*)|не ем рыбу/gu, '');
-  const preferences = tastes.filter(([pattern]) => pattern.test(positiveQuery));
+  const preferences = tastes.filter(([pattern]) => pattern.test(positiveQuery.replace(/неостр\S*|не\s+остр\S*|без\s+остр\S*/gu,'')));
+  if (!preferences.length && !budgetMatch && !noFish && !noMeat && !mild && !infoItem) {
+    answer('Уточните пожелания','Попробуйте «роллы до 700 ₽», «острое», «состав Пепперони» или нажмите одну из подборок');
+    return;
+  }
   const picks = MENU_ITEMS.filter(item =>
-    item.price <= ceiling &&
+    (!infoItem || infoItem.id === item.id) && item.price <= ceiling &&
     (!noFish || ['pizza', 'drink'].includes(item.category) || ['wok-chicken', 'funchoza-beef'].includes(item.id)) &&
+    (!noMeat || ['quattro-formaggi', 'margarita-gourmet'].includes(item.id)) &&
+    (!mild || !item.tags.includes('острое')) &&
     preferences.every(([, matches]) => matches(item))
   ).slice(0, 3);
 
@@ -708,28 +751,6 @@ document.querySelectorAll('[data-quick-add]').forEach((btn) => {
   });
 });
 
-// Выдвижное нижнее меню
-els.dockToggleBtn.addEventListener('click', () => {
-  const isOpen = els.dockWrapper.classList.toggle('dock-wrapper--open');
-  els.dockToggleBtn.setAttribute('aria-expanded', String(isOpen));
-});
-
-els.dockBar.addEventListener('click', (e) => {
-  const item = e.target.closest('.dock-item');
-  if (!item) return;
-  const nav = item.dataset.nav;
-  if (nav === 'ai') {
-    openModal(els.aiModal);
-    return;
-  }
-  if (nav === 'cart') {
-    openModal(els.cartModal);
-    return;
-  }
-  const target = document.getElementById(nav);
-  if (target) target.scrollIntoView({ behavior: 'smooth' });
-});
-
 // Модалки
 [els.openAiBtn, els.heroAiBtn, els.contactsAiBtn].forEach((btn) => {
   btn.addEventListener('click', () => openModal(els.aiModal));
@@ -820,19 +841,52 @@ document.querySelectorAll('[data-dialog]').forEach(button => button.addEventList
   byId(button.dataset.dialog).showModal();
 }));
 document.querySelectorAll('[data-dismiss]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
-byId('join').addEventListener('click', () => {
-  if (currentMember()) return;
-  let id;
-  do { id = String(10000000 + crypto.getRandomValues(new Uint32Array(1))[0] % 90000000); } while (clubData.cards[id]);
-  clubData.cards[id] = {balance: 300};
-  clubData.active = id;
-  byId('clubStatus').textContent = 'Демо-карта готова. Начислено 300 приветственных бонусов';
-  storeClub(); refreshMember(); updateCartUI();
+const hex = bytes => Array.from(new Uint8Array(bytes), value => value.toString(16).padStart(2,'0')).join('');
+async function passwordCheck(password,salt) {
+  const key = await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:310000,hash:'SHA-256'},key,256));
+}
+byId('phoneForm').addEventListener('submit',async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (form.dataset.busy) return;
+  let phone = form.elements.phone.value.replace(/[\s()-]/g,'').replace(/^\+/,'');
+  if (/^8\d{10}$/.test(phone)) phone = '7'+phone.slice(1);
+  if (!/^7\d{10}$/.test(phone)) {
+    byId('clubStatus').textContent = 'Введите номер из 11 цифр с +7 или 8';
+    form.elements.phone.focus(); return;
+  }
+  const register = event.submitter?.value === 'register';
+  const password = form.elements.password.value;
+  form.dataset.busy='1';
+  try {
+    const phoneKey = hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(phone)));
+    const existing = Object.entries(clubData.cards).find(([,member])=>member.phoneKey===phoneKey);
+    if (register && existing) { byId('clubStatus').textContent='Карта уже оформлена. Нажмите «Войти по телефону»'; return; }
+    if (register) {
+      let id;
+      do { id = String(10000000 + crypto.getRandomValues(new Uint32Array(1))[0] % 90000000); } while (clubData.cards[id]);
+      const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+      const check = await passwordCheck(password,salt);
+      clubData.cards[id] = {balance:300,phoneKey,salt,check};
+      clubData.active=id;
+    } else {
+      if (!existing || existing[1].check !== await passwordCheck(password,existing[1].salt)) {
+        byId('clubStatus').textContent='Проверьте телефон и пароль'; return;
+      }
+      clubData.active=existing[0];
+    }
+    byId('clubStatus').textContent=register?'Карта открыта. Начислено 300 бонусов':'Вы вошли в бонусный клуб';
+    storeClub(); refreshMember(); updateCartUI(); form.reset();
+  } catch {
+    byId('clubStatus').textContent='Браузер не смог открыть карту. Попробуйте открыть файл в Chrome или Edge';
+  } finally { delete form.dataset.busy; }
 });
+
 byId('login').addEventListener('submit', event => {
   event.preventDefault();
   const id = event.target.elements.card.value.trim();
-  if (!Object.hasOwn(clubData.cards,id)) { byId('clubStatus').textContent = 'Карта с таким номером не найдена в этом браузере'; return; }
+  if (!Object.hasOwn(clubData.cards,id) || clubData.cards[id].phoneKey) { byId('clubStatus').textContent = 'Карта с таким номером не найдена в этом браузере'; return; }
   clubData.active = id;
   byId('clubStatus').textContent = 'Вы вошли в бонусный клуб';
   storeClub(); refreshMember(); updateCartUI(); event.target.reset();
