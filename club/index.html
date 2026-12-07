@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMAMI PRIME — Премиальная доставка пиццы, суши и вок</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Фиксированная шапка -->
+  <header class="site-header"><div class="contact-strip"><div class="container"><span>г. Казань, ул. Баумана, 44</span><span>Ежедневно 10:00–02:00</span><span>+7 (843) 000-44-01</span><span>+7 (843) 000-44-02</span></div></div>
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo">
+        <span class="brand-logo__mark"></span>
+        <span>
+          <strong>UMAMI PRIME</strong>
+          <small>PIZZA · SUSHI · WOK</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Навигация по сайту">
+        <a href="#showcase">Хиты 3D</a>
+        <a href="#catalog">Меню</a>
+        <a href="#reactor">Разделы</a>
+        <a href="#promos">Акции</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Доставка</a>
+      </nav>
+
+      <div class="header-actions"><button class="club-button" data-dialog="club" id="clubButton">Бонусы / Войти</button>
+        <button class="icon-btn" id="openAiBtn" title="AI Шеф — подобрать блюдо" aria-label="Открыть AI Шефа">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12" />
+          </svg>
+        </button>
+        <button class="icon-btn icon-btn--cart" id="openCartBtn" title="Корзина" aria-label="Открыть корзину">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l-1 13H7L6 7z" />
+            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="cart-badge" id="cartBadge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. ГЛАВНЫЙ ЭКРАН (HERO) -->
+    <section class="hero container" id="hero">
+      <div class="hero__content">
+        <div class="hero__kicker">
+          <span class="pulse-dot"></span>
+          Скидка 15% на первый заказ · Промокод <b>UMAMI15</b>
+        </div>
+        <h1 class="hero__title">Премиальная доставка пиццы, суши и вок</h1>
+        <p class="hero__subtitle">
+          Выберите любимое блюдо или попросите AI Шефа подобрать заказ по вкусу и бюджету
+        </p>
+
+        <div class="hero__actions">
+          <a href="#catalog" class="gold-primary-btn hero-btn">Выбрать блюдо</a>
+          <button class="gold-outline-btn hero-btn" id="heroAiBtn">Спросить AI Шефа</button>
+        </div>
+
+        <div class="hero__metrics facts"><div class="metric"><strong data-count="12400">12 400</strong><span>Доставили заказов</span></div><div class="metric"><strong data-count="35">35 мин</strong><span>Средняя доставка</span></div><div class="metric"><strong data-count="4.9">4,9 ★</strong><span>Оценка гостей</span></div><div class="metric"><strong data-count="2021">2021</strong><span>Открыли кухню</span></div><small>Показатели вымышлены для портфолио</small></div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero-orbit hero-orbit--1"></div>
+        <div class="hero-orbit hero-orbit--2"></div>
+        <div class="hero-plate">
+          <img src="images/hero-pepperoni.webp" alt="" />
+        </div>
+        <div class="hero-float-card hero-float-card--top">
+          <span>Хит недели</span>
+          <strong>Пепперони · 540 ₽</strong>
+        </div>
+        <div class="hero-float-card hero-float-card--bottom">
+          <span>Термоконтроль</span>
+          <strong>Приедет горячим</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 3D-КАРУСЕЛЬ ХИТОВ -->
+    <section class="section container" id="showcase">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">ИНТЕРАКТИВНАЯ ВИТРИНА</span>
+          <h2 class="section-title">Хиты меню в 3D</h2>
+        </div>
+        <p class="section-note">Листайте карточки стрелками или свайпом</p>
+      </div>
+
+      <section class="carousel-stage" aria-label="Карусель блюд">
+        <div class="carousel-track" id="carouselTrack"></div>
+
+        <div class="holo-podium" aria-hidden="true">
+          <div class="holo-ring holo-ring--outer"></div>
+          <div class="holo-ring holo-ring--mid"></div>
+          <div class="holo-ring holo-ring--inner"></div>
+          <div class="holo-ring holo-ring--core"></div>
+        </div>
+      </section>
+
+      <div class="carousel-nav" id="carouselNav">
+        <button class="nav-arrow" id="prevBtn" aria-label="Предыдущее блюдо">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <button class="nav-arrow" id="nextBtn" aria-label="Следующее блюдо">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. ПОЛНЫЙ КАТАЛОГ БЛЮД -->
+    <section class="section container" id="catalog">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">ПОЛНОЕ МЕНЮ</span>
+          <h2 class="section-title">Выберите свой вкус</h2>
+          <p class="demo-hint">Изображения блюд — иллюстрации для портфолио</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <label class="search-box">
+          <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input type="search" id="searchInput" placeholder="Поиск блюд или ингредиентов..." autocomplete="off" />
+        </label>
+
+        <div class="filter-pills" id="filterPills" role="tablist" aria-label="Категории меню">
+          <button class="pill pill--active" data-filter="all" role="tab" aria-selected="true">Все</button>
+          <button class="pill" data-filter="pizza" role="tab" aria-selected="false">Пицца</button>
+          <button class="pill" data-filter="sushi" role="tab" aria-selected="false">Роллы</button>
+          <button class="pill" data-filter="wok" role="tab" aria-selected="false">Вок</button>
+          <button class="pill" data-filter="combo" role="tab" aria-selected="false">Сеты</button>
+          <button class="pill" data-filter="drink" role="tab" aria-selected="false">Напитки</button>
+          <button class="pill" data-filter="budget" role="tab" aria-selected="false">До 550 ₽</button>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+
+      <div class="carousel-empty" id="catalogEmpty" hidden>
+        <p>По вашему запросу блюд не найдено.</p>
+        <button class="gold-outline-btn" id="resetFilterBtn">Показать всё меню</button>
+      </div>
+    </section>
+
+    <!-- 4. РАЗДЕЛЫ С РЕАКТОРОМ -->
+    <section class="section container" id="reactor">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">УМНАЯ НАВИГАЦИЯ</span>
+          <h2 class="section-title">Быстрые подборки</h2>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-card__label">Блюд в меню</span>
+          <strong class="stat-card__value" id="statCount">16</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__label">Среднее время</span>
+          <strong class="stat-card__value stat-card__value--gold">~35 мин</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__label">Бесплатно</span>
+          <strong class="stat-card__value stat-card__value--accent">по району</strong>
+        </div>
+      </div>
+
+      <div class="reactor-hub">
+        <div class="reactor-visual" aria-hidden="true">
+          <div class="reactor-ring reactor-ring--1"></div>
+          <div class="reactor-ring reactor-ring--2"></div>
+          <div class="reactor-ring reactor-ring--3"></div>
+          <div class="reactor-core"></div>
+        </div>
+
+        <svg class="reactor-lines" viewBox="0 0 120 420" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 210 H36 V34 H120" />
+          <path d="M0 210 H44 V104 H120" />
+          <path d="M0 210 H52 V175 H120" />
+          <path d="M0 210 H52 V245 H120" />
+          <path d="M0 210 H44 V316 H120" />
+          <path d="M0 210 H36 V386 H120" />
+        </svg>
+
+        <div class="reactor-nodes">
+          <button class="node-btn" data-category-action="pizza">
+            <span class="node-btn__icon">🍕</span>
+            <span class="node-btn__text">Пицца из печи на тонком тесте</span>
+          </button>
+          <button class="node-btn" data-category-action="sushi">
+            <span class="node-btn__icon">🍣</span>
+            <span class="node-btn__text">Роллы с охлаждённым лососем</span>
+          </button>
+          <button class="node-btn" data-category-action="wok">
+            <span class="node-btn__icon">🥡</span>
+            <span class="node-btn__text">Горячий вок и рис тяхан</span>
+          </button>
+          <button class="node-btn" data-category-action="combo">
+            <span class="node-btn__icon">★</span>
+            <span class="node-btn__text">Сеты и выгодные комбо</span>
+          </button>
+          <button class="node-btn" data-category-action="budget">
+            <span class="node-btn__icon">₽</span>
+            <span class="node-btn__text">Блюда до 550 ₽</span>
+          </button>
+          <button class="node-btn" data-category-action="delivery">
+            <span class="node-btn__icon">⏱</span>
+            <span class="node-btn__text">Условия и зоны доставки</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. АКЦИИ И КОМБО -->
+    <section class="section container" id="promos">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">СПЕЦПРЕДЛОЖЕНИЯ</span>
+          <h2 class="section-title">Акции и выгода</h2>
+        </div>
+      </div>
+
+      <div class="promos-grid">
+        <article class="promo-card promo-card--highlight">
+          <span class="promo-tag">-15% ПЕРВЫЙ ЗАКАЗ</span>
+          <h3>Скидка 15% по промокоду</h3>
+          <p>Активируйте промокод <strong>UMAMI15</strong> в корзине и получите скидку на всё меню.</p>
+          <button class="gold-outline-btn" id="applyPromoBtn">Применить UMAMI15</button>
+        </article>
+
+        <article class="promo-card"><span class="promo-tag">В ДЕНЬ РОЖДЕНИЯ</span><h3>Скидка 20% именинникам</h3><p>Выберите любимые блюда за три дня до праздника или в течение трёх дней после</p><button class="gold-outline-btn" data-dialog="birthday">Условия скидки</button></article><article class="promo-card"><span class="promo-tag">ДЛЯ КОМАНД</span><h3>Заказ в офис</h3><p>Соберём пиццу, роллы и вок на встречу от 5 гостей</p><button class="gold-outline-btn" data-dialog="corporate">Рассчитать заказ</button></article><article class="promo-card"><span class="promo-tag">КЛУБ UMAMI</span><h3>300 бонусов при регистрации</h3><p>Возвращаем 5% с заказов. Один бонус равен одному рублю</p><button class="gold-outline-btn" data-dialog="club">Открыть бонусную карту</button></article><article class="promo-card">
+          <span class="promo-tag">КОМБО НА ДВОИХ</span>
+          <h3>Пицца + Филадельфия</h3>
+          <p>Хит-дуэт «Пятый вкус» со скидкой 18% — идеально для уютного вечера.</p>
+          <button class="gold-outline-btn" data-quick-add="combo-fifth">Добавить за 950 ₽</button>
+        </article>
+
+        <article class="promo-card">
+          <span class="promo-tag">БЫСТРАЯ ЛОГИСТИКА</span>
+          <h3>Бесплатная доставка</h3>
+          <p>В центре и на набережной — от 990 ₽, в спальных районах — от 1 290 ₽ после скидки</p>
+          <a href="#catalog" class="gold-outline-btn">К меню</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. ПРЕИМУЩЕСТВА -->
+    <section class="section container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">СТАНДАРТ КАЧЕСТВА</span>
+          <h2 class="section-title">Почему выбирают UMAMI PRIME</h2>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <strong>Свежая рыба</strong>
+          <p>Охлаждённый лосось и тигровые креветки — никакой глубокой заморозки.</p>
+        </div>
+        <div class="feature-card">
+          <strong>Тесто 48 часов</strong>
+          <p>Ферментируем тесто для пиццы двое суток, чтобы бортик был хрустящим и лёгким.</p>
+        </div>
+        <div class="feature-card">
+          <strong>Умный подбор</strong>
+          <p>AI Шеф за секунду посоветует блюдо под ваше настроение и бюджет.</p>
+        </div>
+        <div class="feature-card">
+          <strong>Контроль температуры</strong>
+          <p>Отдельные термоотсеки для горячей пиццы/вок и прохладных роллов.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ОТЗЫВЫ КЛИЕНТОВ -->
+    <section class="section container" id="reviews">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">ОБРАТНАЯ СВЯЗЬ</span>
+          <h2 class="section-title">Отзывы гостей</h2>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="review-card__top">
+            <strong>Мария К.</strong>
+            <span class="review-stars">★★★★★ 5.0</span>
+          </div>
+          <p>«Заказывали комбо с Пепперони и Филадельфией. Пицца приехала обжигающе горячей за 29 минут, а роллы прохладные и с большим слоем лосося!»</p>
+          <span class="review-meta">Заказ: Комбо «Пятый вкус»</span>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card__top">
+            <strong>Дмитрий В.</strong>
+            <span class="review-stars">★★★★★ 5.0</span>
+          </div>
+          <p>«Очень удобный сайт — не знал, что выбрать, нажал на AI Шефа, и он посоветовал Тяхан с морепродуктами. Теперь беру его постоянно.»</p>
+          <span class="review-meta">Заказ: Тяхан с морепродуктами</span>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card__top">
+            <strong>Алина С.</strong>
+            <span class="review-stars">★★★★★ 5.0</span>
+          </div>
+          <p>«Сет Токио Голд и лимонад юдзу-мята — восторг! Промокод UMAMI15 сразу сработал в корзине, получилось очень выгодно.»</p>
+          <span class="review-meta">Заказ: Сет «Токио Голд»</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. ДОСТАВКА И КОНТАКТЫ -->
+    <section class="section container" id="contacts">
+      <div class="contacts-panel">
+        <div class="contacts-panel__info">
+          <span class="section-kicker">ДОСТАВКА И КОНТАКТЫ</span>
+          <h2 class="section-title">Всегда на связи</h2>
+          <p class="contacts-desc">Демонстрационные контакты для портфолио. Заказы с этой страницы не отправляются</p>
+          <div class="contacts-list">
+            <div><span>Телефон</span><strong>+7 (843) 000-44-01 · +7 (843) 000-44-02</strong></div>
+            <div><span>Кухня и самовывоз</span><strong>г. Казань, ул. Баумана, 44</strong></div>
+            <div><span>Почта для заказов</span><strong>hello@umami.example</strong></div>
+          </div>
+        </div>
+
+        <div class="contacts-panel__card">
+          <h3>Зоны доставки</h3>
+          <ul>
+            <li><b>Центр и набережная:</b> 25–35 мин · бесплатно от 990 ₽</li>
+            <li><b>Спальные районы:</b> 35–45 мин · бесплатно от 1 290 ₽</li>
+            <li><b>Самовывоз:</b> скидка 10% или напиток в подарок</li>
+          </ul>
+          <button class="gold-primary-btn" id="contactsAiBtn">Подобрать заказ с AI Шефом</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="restaurant-footer"><div class="container footer-grid">
+<div><h2>UMAMI PRIME</h2><p>Пицца, суши и вок в Казани</p><p>г. Казань, ул. Баумана, 44<br>Ежедневно 10:00–02:00</p><p><span>+7 (843) 000-44-01</span><br><span>+7 (843) 000-44-02</span></p></div>
+<nav aria-label="Разделы меню"><h3>Меню</h3><a href="#catalog" data-footer-filter="pizza">Пицца</a><a href="#catalog" data-footer-filter="sushi">Роллы</a><a href="#catalog" data-footer-filter="wok">Вок</a><a href="#catalog" data-footer-filter="combo">Сеты</a><a href="#catalog" data-footer-filter="drink">Напитки</a></nav>
+<div><h3>Гостям</h3><button data-dialog="nutrition">КБЖУ и аллергены</button><button data-dialog="privacy">Политика конфиденциальности</button><button data-dialog="corporate">Корпоративный заказ</button><a href="#promos">Акции и выгода</a></div>
+<div><h3>Реквизиты</h3><p>ООО «Умами Прайм»<br>ИНН 1655000000<br>ОГРН 1211600000000</p><small>Компания, реквизиты и контакты вымышлены для портфолио</small></div>
+</div></footer>
+
+  <!-- НИЖНЕЕ ВЫДВИЖНОЕ МЕНЮ -->
+  <div class="dock-wrapper">
+    <button class="dock-orb" id="dockToggleBtn" aria-expanded="false" aria-label="Открыть быструю навигацию">
+      <span class="dock-orb__ring"></span>
+      <span class="dock-orb__core"></span>
+    </button>
+
+    <nav class="dock-bar" id="dockBar" aria-label="Быстрая навигация">
+      <button class="dock-item dock-item--active" data-nav="showcase">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="7" height="16" rx="2" />
+          <rect x="14" y="6" width="6" height="12" rx="2" />
+        </svg>
+        <span>3D Хиты</span>
+      </button>
+      <button class="dock-item" data-nav="catalog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16M4 12h16M4 18h10" />
+        </svg>
+        <span>Меню</span>
+      </button>
+      <button class="dock-item" data-nav="reactor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="12" r="4" />
+          <path d="M12 12h8M16 6h4M16 18h4" />
+        </svg>
+        <span>Разделы</span>
+      </button>
+      <button class="dock-item" data-nav="ai">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2" />
+        </svg>
+        <span>AI Шеф</span>
+      </button>
+      <button class="dock-item" data-nav="cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7h12l-1 13H7L6 7z" />
+          <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+        </svg>
+        <span>Корзина</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: AI ШЕФ -->
+  <div class="modal-backdrop" id="aiModal" hidden>
+    <div class="modal-card modal-card--ai" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+      <div class="modal-head">
+        <h2 id="aiModalTitle">AI Шеф UMAMI PRIME</h2>
+        <button class="close-btn" data-close-modal="aiModal" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="ai-orb-stage">
+        <div class="ai-orb">
+          <div class="ai-orb__arc ai-orb__arc--1"></div>
+          <div class="ai-orb__arc ai-orb__arc--2"></div>
+          <div class="ai-orb__sphere"></div>
+        </div>
+        <p class="ai-status" id="aiStatusText">AI Шеф готов</p>
+        <p class="ai-subtitle" id="aiReplyText">Напишите, что хотите — например, «острое», «с лососем», «на компанию» или «десерт/напиток»</p>
+      </div>
+
+      <div class="ai-chips">
+        <button class="ai-chip" data-ai-prompt="Хочу что-то острое">Острое</button>
+        <button class="ai-chip" data-ai-prompt="Посоветуй с лососем">С лососем</button>
+        <button class="ai-chip" data-ai-prompt="Сет на компанию">На компанию</button>
+        <button class="ai-chip" data-ai-prompt="Сытный вок">Сытный вок</button>
+      </div>
+
+      <div class="ai-suggestion" id="aiSuggestion" hidden></div>
+
+      <form class="ai-form" id="aiForm">
+        <input type="text" id="aiInput" placeholder="Задайте вопрос" autocomplete="off" />
+        <button type="submit" class="ai-send-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m22 2-7 20-4-9-9-4z" />
+            <path d="M22 2 11 13" />
+          </svg>
+          <span>Отправить</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: КОРЗИНА -->
+  <div class="modal-backdrop" id="cartModal" hidden>
+    <div class="modal-card modal-card--cart" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+      <div class="modal-head">
+        <h2 id="cartModalTitle">Ваш заказ</h2>
+        <button class="close-btn" data-close-modal="cartModal" aria-label="Закрыть">×</button>
+      </div>
+
+      <label class="zone-label" for="deliveryZone">Район доставки</label>
+      <select id="deliveryZone">
+        <option value="990">Центр и набережная · от 990 ₽ бесплатно</option>
+        <option value="1290">Спальные районы · от 1 290 ₽ бесплатно</option>
+      </select>
+      <div class="delivery-progress">
+        <div class="delivery-progress__text" id="deliveryProgressText">Добавьте блюда на 990 ₽ для бесплатной доставки</div>
+        <div class="delivery-progress__bar"><span id="deliveryProgressFill"></span></div>
+      </div>
+
+      <div class="cart-list" id="cartList"></div>
+
+      <div class="cart-footer" id="cartFooter">
+        <div class="promo-input-row">
+          <input type="text" id="promoInput" placeholder="Промокод (например, UMAMI15)" />
+          <button type="button" class="gold-outline-btn" id="promoApplyBtn">ОК</button>
+        </div>
+
+        <label id="redeemRow" hidden><input type="checkbox" id="redeem"> Списать <strong id="spendAmount"></strong> бонусов</label><p class="demo-hint" id="accrual" hidden></p><div class="cart-summary">
+          <div class="cart-summary__row" id="discountRow" hidden>
+            <span id="discountLabel">Скидка</span>
+            <span id="cartDiscountAmount" style="color: var(--gold);">−0 ₽</span>
+          </div>
+          <div class="cart-summary__row">
+            <span>Доставка</span>
+            <span id="cartDeliveryFee">190 ₽</span>
+          </div>
+          <div class="cart-summary__row cart-summary__row--total">
+            <span>Итого</span>
+            <strong id="cartTotal">0 ₽</strong>
+          </div>
+        </div>
+
+        <form class="checkout-form" id="checkoutForm">
+          <p class="demo-hint">Это демозаказ для портфолио. Оплата и личные данные не нужны</p>
+          <button type="submit" class="gold-primary-btn">Попробовать демозаказ</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: УСЛОВИЯ ДОСТАВКИ -->
+  <div class="modal-backdrop" id="deliveryModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="deliveryModalTitle">
+      <div class="modal-head">
+        <h2 id="deliveryModalTitle">Условия доставки</h2>
+        <button class="close-btn" data-close-modal="deliveryModal" aria-label="Закрыть">×</button>
+      </div>
+      <div class="delivery-info">
+        <div class="delivery-info__item">
+          <strong>Время доставки</strong>
+          <p>От 30 до 45 минут. Пицца и вок приезжают в термосумках горячими.</p>
+        </div>
+        <div class="delivery-info__item">
+          <strong>Стоимость</strong>
+          <p>Центр и набережная — бесплатно от 990 ₽, спальные районы — от 1 290 ₽. Считаем после скидки. Ниже порога доставка стоит 190 ₽</p>
+        </div>
+        <div class="delivery-info__item">
+          <strong>Режим работы</strong>
+          <p>Ежедневно с 10:00 до 02:00.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="club" class="club-dialog" aria-labelledby="clubTitle"><div class="modal-head"><h2 id="clubTitle">Бонусная карта</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>300 бонусов при регистрации и 5% с оплаченной стоимости блюд. Бонусами можно покрыть до 30% суммы после скидки</p>
+<div id="clubGuest"><button class="gold-primary-btn" id="join">Оформить демо-карту</button><form id="login"><label>Уже есть карта? Введите её номер<input name="card" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="8 цифр" required></label><button class="gold-outline-btn">Войти</button></form></div>
+<div id="clubMember" hidden><p>Карта № <strong id="memberId"></strong></p><p class="balance"><strong id="balance"></strong> бонусов</p><button id="leave" class="gold-outline-btn">Выйти</button></div>
+<small>Демо-карта действует только в этом браузере. Сохраните номер для повторного входа</small><p role="status" id="clubStatus"></p></dialog><dialog id="birthday" class="club-dialog" aria-labelledby="birthdayTitle"><div class="modal-head"><h2 id="birthdayTitle">Скидка ко дню рождения</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>Скидка 20% на блюда в течение семи дней: в день рождения, за три дня до и три дня после. Доставка оплачивается отдельно. На один заказ действует один промокод</p><p>В демоверсии дату рождения можно не указывать</p><button class="gold-primary-btn" id="applyBirthday">Применить BDAY20</button></dialog><dialog id="corporate" class="club-dialog" aria-labelledby="corporateTitle"><div class="modal-head"><h2 id="corporateTitle">Корпоративный заказ</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>Соберём заказ на встречу от 5 человек. Укажите число гостей и удобную дату, чтобы подготовить демозаявку</p><form id="corpForm"><label>Число гостей<input type="number" name="guests" min="5" max="999" value="10" required></label><label>Дата встречи<input type="date" name="day" required></label><label>Пожелания к меню<textarea name="note" rows="2" placeholder="Например, три пиццы без мяса"></textarea></label><button class="gold-primary-btn">Подготовить демозаявку</button></form><p id="corpResult" role="status"></p></dialog><dialog id="nutrition" class="club-dialog" aria-labelledby="nutritionTitle"><div class="modal-head"><h2 id="nutritionTitle">КБЖУ и аллергены</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>КБЖУ — калории, белки, жиры и углеводы. Вес порции указан в меню. Подтверждённых данных о пищевой ценности для этого демоменю пока нет</p><p>В рецептах встречаются пшеница, молоко, рыба, ракообразные, соя и кунжут. Полный состав и возможные следы аллергенов уточняют у кухни перед заказом</p></dialog><dialog id="privacy" class="club-dialog" aria-labelledby="privacyTitle"><div class="modal-head"><h2 id="privacyTitle">Политика демоверсии</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>Номер демо-карты, баланс и текущий вход сохраняются в памяти браузера на этом устройстве. Для регистрации не нужны имя, телефон или пароль</p><p>Корзина и корпоративная заявка существуют только на открытой странице. Сайт не передаёт их ресторану. Данные бонусной карты можно удалить, очистив данные сайта в браузере</p></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
