@@ -30,6 +30,36 @@ const MENU_ITEMS = [
     image: 'images/quattro-formaggi.jpg',
   },
   {
+    id: 'margarita-gourmet',
+    name: 'Маргарита Гурме',
+    category: 'pizza',
+    categoryLabel: 'Пицца · 32 см',
+    weight: '560 г',
+    kcal: '230 ккал',
+    deliveryTime: '~30 мин',
+    price: 460,
+    badge: 'До 550 ₽',
+    isHit: false,
+    tags: ['маргарита', 'томаты', 'базилик', 'сыр', 'пицца', 'лёгкое'],
+    description: 'Спелые томаты, нежная моцарелла, оливковое масло первого отжима и свежий базилик.',
+    image: 'images/quattro-formaggi.jpg',
+  },
+  {
+    id: 'meat-bbq',
+    name: 'Мясная BBQ',
+    category: 'pizza',
+    categoryLabel: 'Пицца · 32 см',
+    weight: '680 г',
+    kcal: '295 ккал',
+    deliveryTime: '~35 мин',
+    price: 690,
+    badge: 'Сытная',
+    isHit: false,
+    tags: ['мясо', 'бекон', 'курица', 'барбекю', 'пицца', 'сытная'],
+    description: 'Соус барбекю, бекон, пепперони, куриное филе, моцарелла и красный лук.',
+    image: 'images/pepperoni.jpg',
+  },
+  {
     id: 'philadelphia',
     name: 'Филадельфия Классик',
     category: 'sushi',
@@ -54,9 +84,39 @@ const MENU_ITEMS = [
     deliveryTime: '~35 мин',
     price: 520,
     badge: 'Хруст',
-    isHit: false,
+    isHit: true,
     tags: ['темпура', 'калифорния', 'краб', 'икра', 'роллы', 'суши', 'горячие'],
     description: 'Снежный краб, авокадо, икра тобико, сливочный сыр и хрустящая золотистая корочка панко.',
+    image: 'images/tempura.jpg',
+  },
+  {
+    id: 'dragon-eel',
+    name: 'Золотой Дракон',
+    category: 'sushi',
+    categoryLabel: 'Роллы · 8 шт.',
+    weight: '285 г',
+    kcal: '250 ккал',
+    deliveryTime: '~35 мин',
+    price: 680,
+    badge: 'Премиум',
+    isHit: false,
+    tags: ['угорь', 'унаги', 'кунжут', 'роллы', 'суши', 'авокадо'],
+    description: 'Копчёный угорь, сливочный сыр, спелый авокадо, соус унаги и жареный кунжут.',
+    image: 'images/philadelphia.jpg',
+  },
+  {
+    id: 'spicy-salmon',
+    name: 'Спайси Лосось',
+    category: 'sushi',
+    categoryLabel: 'Роллы · 8 шт.',
+    weight: '260 г',
+    kcal: '220 ккал',
+    deliveryTime: '~30 мин',
+    price: 540,
+    badge: 'Острое',
+    isHit: false,
+    tags: ['острое', 'лосось', 'спайси', 'роллы', 'суши'],
+    description: 'Пикантный соус спайси, свежий лосось, хрустящий огурец и икра тобико.',
     image: 'images/tempura.jpg',
   },
   {
@@ -68,7 +128,7 @@ const MENU_ITEMS = [
     kcal: '195 ккал',
     deliveryTime: '~30 мин',
     price: 450,
-    badge: 'До 550 ₽',
+    badge: 'Хит',
     isHit: true,
     tags: ['вок', 'лапша', 'удон', 'курица', 'сытный', 'терияки', 'недорого'],
     description: 'Пшеничная лапша удон, филе цыплёнка, болгарский перец, кунжут и фирменный соус терияки.',
@@ -84,42 +144,133 @@ const MENU_ITEMS = [
     deliveryTime: '~35 мин',
     price: 530,
     badge: 'До 550 ₽',
-    isHit: false,
+    isHit: true,
     tags: ['тяхан', 'рис', 'креветки', 'морепродукты', 'вок', 'сытный'],
     description: 'Обжаренный рис по-азиатски с тигровыми креветками, кальмаром, зелёным луком и соевой глазурью.',
     image: 'images/tyahan-seafood.jpg',
+  },
+  {
+    id: 'funchoza-beef',
+    name: 'Фунчоза с говядиной',
+    category: 'wok',
+    categoryLabel: 'Вок · Стеклянная лапша',
+    weight: '350 г',
+    kcal: '225 ккал',
+    deliveryTime: '~35 мин',
+    price: 510,
+    badge: 'Острое',
+    isHit: false,
+    tags: ['фунчоза', 'говядина', 'вок', 'острое', 'перец'],
+    description: 'Нежная говядина в перечном соусе, стеклянная лапша, цукини, грибы шиитаке и кунжут.',
+    image: 'images/wok-chicken.jpg',
+  },
+  {
+    id: 'combo-fifth',
+    name: 'Комбо «Пятый вкус»',
+    category: 'combo',
+    categoryLabel: 'Сет · Пицца + Роллы',
+    weight: '890 г',
+    kcal: '250 ккал',
+    deliveryTime: '~35 мин',
+    price: 950,
+    badge: 'Выгода 18%',
+    isHit: false,
+    tags: ['комбо', 'сет', 'на двоих', 'компания', 'пицца', 'филадельфия'],
+    description: 'Горячая пицца Пепперони (32 см) и классическая Филадельфия (8 шт.) в одном заказе.',
+    image: 'images/pepperoni.jpg',
+  },
+  {
+    id: 'set-tokyo-gold',
+    name: 'Сет «Токио Голд»',
+    category: 'combo',
+    categoryLabel: 'Сет · 24 ролла',
+    weight: '830 г',
+    kcal: '230 ккал',
+    deliveryTime: '~40 мин',
+    price: 1490,
+    badge: 'На компанию',
+    isHit: false,
+    tags: ['сет', 'компания', 'роллы', 'филадельфия', 'темпура', 'большой'],
+    description: 'Филадельфия Классик, Калифорния Темпура и Золотой Дракон — идеальный набор на 2–3 человек.',
+    image: 'images/philadelphia.jpg',
+  },
+  {
+    id: 'combo-wok-duo',
+    name: 'Дуэт «Вок-Экспресс»',
+    category: 'combo',
+    categoryLabel: 'Сет · 2 вока',
+    weight: '670 г',
+    kcal: '205 ккал',
+    deliveryTime: '~30 мин',
+    price: 860,
+    badge: 'Выгода 12%',
+    isHit: false,
+    tags: ['комбо', 'вок', 'удон', 'тяхан', 'на двоих'],
+    description: 'Удон с курицей Терияки + Тяхан с морепродуктами в горячих термокоробочках.',
+    image: 'images/tyahan-seafood.jpg',
+  },
+  {
+    id: 'drink-sea-buckthorn',
+    name: 'Облепиховый морс',
+    category: 'drink',
+    categoryLabel: 'Напиток · 0.5 л',
+    weight: '500 мл',
+    kcal: '42 ккал',
+    deliveryTime: '~30 мин',
+    price: 190,
+    badge: 'Свежий',
+    isHit: false,
+    tags: ['напиток', 'морс', 'облепиха', 'до 550'],
+    description: 'Натуральный домашний морс из спелой облепихи с лёгкой медовой сладостью.',
+    emoji: '🍹',
+  },
+  {
+    id: 'drink-yuzu-mint',
+    name: 'Лимонад Юдзу-Мята',
+    category: 'drink',
+    categoryLabel: 'Напиток · 0.5 л',
+    weight: '500 мл',
+    kcal: '38 ккал',
+    deliveryTime: '~30 мин',
+    price: 220,
+    badge: 'Освежает',
+    isHit: false,
+    tags: ['напиток', 'лимонад', 'юдзу', 'мята', 'до 550'],
+    description: 'Японский цитрус юдзу, свежая мята и газированная вода — идеально к роллам и пицце.',
+    emoji: '🍋',
   },
 ];
 
 const FREE_DELIVERY_THRESHOLD = 990;
 const DELIVERY_FEE = 190;
+const PROMO_CODE = 'UMAMI15';
 
 const state = {
-  screen: 'menu',
   filter: 'all',
   search: '',
   activeIndex: 0,
-  cart: {}, // { id: qty }
+  promoApplied: false,
+  cart: {},
 };
 
 const els = {
-  pageTitle: document.getElementById('pageTitle'),
-  screenMenu: document.getElementById('screenMenu'),
-  screenCategories: document.getElementById('screenCategories'),
-  searchInput: document.getElementById('searchInput'),
-  filterPills: document.getElementById('filterPills'),
   carouselTrack: document.getElementById('carouselTrack'),
   carouselDots: document.getElementById('carouselDots'),
-  carouselNav: document.getElementById('carouselNav'),
-  carouselEmpty: document.getElementById('carouselEmpty'),
-  resetFilterBtn: document.getElementById('resetFilterBtn'),
   prevBtn: document.getElementById('prevBtn'),
   nextBtn: document.getElementById('nextBtn'),
+  searchInput: document.getElementById('searchInput'),
+  filterPills: document.getElementById('filterPills'),
+  catalogGrid: document.getElementById('catalogGrid'),
+  catalogEmpty: document.getElementById('catalogEmpty'),
+  resetFilterBtn: document.getElementById('resetFilterBtn'),
+  statCount: document.getElementById('statCount'),
   dockWrapper: document.querySelector('.dock-wrapper'),
   dockToggleBtn: document.getElementById('dockToggleBtn'),
   dockBar: document.getElementById('dockBar'),
   cartBadge: document.getElementById('cartBadge'),
   openAiBtn: document.getElementById('openAiBtn'),
+  heroAiBtn: document.getElementById('heroAiBtn'),
+  contactsAiBtn: document.getElementById('contactsAiBtn'),
   openCartBtn: document.getElementById('openCartBtn'),
   aiModal: document.getElementById('aiModal'),
   cartModal: document.getElementById('cartModal'),
@@ -131,12 +282,16 @@ const els = {
   aiSuggestion: document.getElementById('aiSuggestion'),
   cartList: document.getElementById('cartList'),
   cartFooter: document.getElementById('cartFooter'),
+  promoInput: document.getElementById('promoInput'),
+  promoApplyBtn: document.getElementById('promoApplyBtn'),
+  applyPromoBtn: document.getElementById('applyPromoBtn'),
+  discountRow: document.getElementById('discountRow'),
+  cartDiscountAmount: document.getElementById('cartDiscountAmount'),
   cartDeliveryFee: document.getElementById('cartDeliveryFee'),
   cartTotal: document.getElementById('cartTotal'),
   deliveryProgressText: document.getElementById('deliveryProgressText'),
   deliveryProgressFill: document.getElementById('deliveryProgressFill'),
   checkoutForm: document.getElementById('checkoutForm'),
-  statCount: document.getElementById('statCount'),
   toast: document.getElementById('toast'),
 };
 
@@ -147,61 +302,28 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     els.toast.hidden = true;
-  }, 2400);
+  }, 2500);
 }
 
-function getFilteredItems() {
-  const query = state.search.trim().toLowerCase();
-  return MENU_ITEMS.filter((item) => {
-    let matchesFilter = true;
-    if (state.filter === 'hit') matchesFilter = item.isHit;
-    else if (state.filter === 'budget') matchesFilter = item.price <= 550;
-    else if (state.filter !== 'all') matchesFilter = item.category === state.filter;
-
-    const matchesSearch =
-      !query ||
-      item.name.toLowerCase().includes(query) ||
-      item.description.toLowerCase().includes(query) ||
-      item.tags.some((t) => t.includes(query));
-
-    return matchesFilter && matchesSearch;
-  });
-}
+// 3D-карусель хитов
+const HIT_ITEMS = MENU_ITEMS.filter((item) => item.isHit);
 
 function renderCarousel() {
-  const items = getFilteredItems();
   els.carouselTrack.innerHTML = '';
   els.carouselDots.innerHTML = '';
 
-  if (items.length === 0) {
-    els.carouselEmpty.hidden = false;
-    els.carouselNav.hidden = true;
-    return;
-  }
-
-  els.carouselEmpty.hidden = true;
-  els.carouselNav.hidden = false;
-
-  if (state.activeIndex >= items.length) {
-    state.activeIndex = 0;
-  }
-
-  items.forEach((item, index) => {
+  HIT_ITEMS.forEach((item, index) => {
     const card = document.createElement('article');
     card.className = 'dish-card';
-    card.dataset.index = String(index);
-
     card.innerHTML = `
       <div>
         <div class="dish-card__media">
           <img src="${item.image}" alt="${item.name}" loading="lazy" />
           <span class="dish-card__badge">${item.badge}</span>
         </div>
-        <div class="dish-card__info">
-          <h2 class="dish-card__name">${item.name}</h2>
-          <p class="dish-card__meta">${item.categoryLabel} · ${item.kcal}</p>
-          <p class="dish-card__desc">${item.description}</p>
-        </div>
+        <h3 class="dish-card__name">${item.name}</h3>
+        <p class="dish-card__meta">${item.categoryLabel} · ${item.kcal}</p>
+        <p class="dish-card__desc">${item.description}</p>
       </div>
       <div>
         <div class="dish-card__specs">
@@ -252,7 +374,6 @@ function updateCarouselPositions() {
 
   cards.forEach((card, index) => {
     let offset = index - state.activeIndex;
-    // Кольцевая прокрутка, чтобы карусель ощущалась круговой
     if (total > 2) {
       if (offset > total / 2) offset -= total;
       if (offset < -total / 2) offset += total;
@@ -260,7 +381,6 @@ function updateCarouselPositions() {
 
     const abs = Math.abs(offset);
     const isActive = offset === 0;
-
     card.classList.toggle('dish-card--active', isActive);
 
     if (abs > 2) {
@@ -289,35 +409,82 @@ function updateCarouselPositions() {
 }
 
 function moveCarousel(delta) {
-  const items = getFilteredItems();
-  if (!items.length) return;
-  state.activeIndex = (state.activeIndex + delta + items.length) % items.length;
+  state.activeIndex = (state.activeIndex + delta + HIT_ITEMS.length) % HIT_ITEMS.length;
   updateCarouselPositions();
+}
+
+// Сетка полного каталога
+function getFilteredCatalog() {
+  const query = state.search.trim().toLowerCase();
+  return MENU_ITEMS.filter((item) => {
+    let matchesFilter = true;
+    if (state.filter === 'budget') matchesFilter = item.price <= 550;
+    else if (state.filter !== 'all') matchesFilter = item.category === state.filter;
+
+    const matchesSearch =
+      !query ||
+      item.name.toLowerCase().includes(query) ||
+      item.description.toLowerCase().includes(query) ||
+      item.tags.some((t) => t.includes(query));
+
+    return matchesFilter && matchesSearch;
+  });
+}
+
+function renderCatalog() {
+  const items = getFilteredCatalog();
+  els.catalogGrid.innerHTML = '';
+
+  if (items.length === 0) {
+    els.catalogEmpty.hidden = false;
+    return;
+  }
+
+  els.catalogEmpty.hidden = true;
+
+  items.forEach((item) => {
+    const card = document.createElement('article');
+    card.className = 'menu-card';
+
+    const mediaHtml = item.image
+      ? `<img src="${item.image}" alt="${item.name}" loading="lazy" />`
+      : `<div class="menu-card__drink-art">${item.emoji || '🥤'}</div>`;
+
+    card.innerHTML = `
+      <div>
+        <div class="menu-card__media">
+          ${mediaHtml}
+          <span class="menu-card__badge">${item.badge}</span>
+        </div>
+        <h3 class="menu-card__title">${item.name}</h3>
+        <p class="menu-card__meta">${item.categoryLabel} · ${item.weight}</p>
+        <p class="menu-card__desc">${item.description}</p>
+      </div>
+      <div class="menu-card__bottom">
+        <span class="menu-card__price">${item.price} ₽</span>
+        <button class="gold-outline-btn" data-catalog-add="${item.id}">В корзину</button>
+      </div>
+    `;
+
+    card.querySelector('[data-catalog-add]').addEventListener('click', () => {
+      addToCart(item.id);
+    });
+
+    els.catalogGrid.appendChild(card);
+  });
 }
 
 function setFilter(filter) {
   state.filter = filter;
-  state.activeIndex = 0;
   els.filterPills.querySelectorAll('.pill').forEach((pill) => {
     const active = pill.dataset.filter === filter;
     pill.classList.toggle('pill--active', active);
     pill.setAttribute('aria-selected', String(active));
   });
-  renderCarousel();
+  renderCatalog();
 }
 
-function switchScreen(screenName) {
-  state.screen = screenName;
-  const isMenu = screenName === 'menu';
-  els.screenMenu.hidden = !isMenu;
-  els.screenCategories.hidden = isMenu;
-  els.pageTitle.textContent = isMenu ? 'Меню блюд' : 'Разделы меню';
-
-  els.dockBar.querySelectorAll('.dock-item').forEach((btn) => {
-    btn.classList.toggle('dock-item--active', btn.dataset.nav === screenName);
-  });
-}
-
+// Корзина и промокод
 function addToCart(id) {
   state.cart[id] = (state.cart[id] || 0) + 1;
   updateCartUI();
@@ -330,6 +497,18 @@ function changeCartQty(id, delta) {
   if (next <= 0) delete state.cart[id];
   else state.cart[id] = next;
   updateCartUI();
+}
+
+function applyPromoCode(rawCode) {
+  const normalized = (rawCode || '').trim().toUpperCase();
+  if (normalized === PROMO_CODE) {
+    state.promoApplied = true;
+    els.promoInput.value = PROMO_CODE;
+    updateCartUI();
+    showToast('Промокод UMAMI15 применён: скидка 15%!');
+  } else {
+    showToast('Попробуйте промокод UMAMI15');
+  }
 }
 
 function updateCartUI() {
@@ -352,10 +531,14 @@ function updateCartUI() {
       if (!item) return;
       subtotal += item.price * qty;
 
+      const thumb = item.image
+        ? `<img src="${item.image}" alt="${item.name}" />`
+        : `<div style="width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#1a1814;font-size:22px;">${item.emoji || '🥤'}</div>`;
+
       const row = document.createElement('div');
       row.className = 'cart-item';
       row.innerHTML = `
-        <img src="${item.image}" alt="${item.name}" />
+        ${thumb}
         <div class="cart-item__info">
           <div class="cart-item__title">${item.name}</div>
           <div class="cart-item__price">${item.price * qty} ₽</div>
@@ -370,15 +553,20 @@ function updateCartUI() {
     });
   }
 
-  const fee = subtotal === 0 || subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
-  const total = subtotal + fee;
-  const progress = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
+  const discount = state.promoApplied ? Math.round(subtotal * 0.15) : 0;
+  const discountedSubtotal = subtotal - discount;
+  const fee = discountedSubtotal === 0 || discountedSubtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+  const total = discountedSubtotal + fee;
+  const progress = Math.min(100, Math.round((discountedSubtotal / FREE_DELIVERY_THRESHOLD) * 100));
+
+  els.discountRow.hidden = !state.promoApplied || subtotal === 0;
+  els.cartDiscountAmount.textContent = `−${discount} ₽`;
 
   els.deliveryProgressFill.style.width = `${progress}%`;
-  if (subtotal >= FREE_DELIVERY_THRESHOLD) {
+  if (discountedSubtotal >= FREE_DELIVERY_THRESHOLD) {
     els.deliveryProgressText.textContent = 'Отлично! Доставка для вас бесплатная';
   } else {
-    const left = FREE_DELIVERY_THRESHOLD - subtotal;
+    const left = FREE_DELIVERY_THRESHOLD - discountedSubtotal;
     els.deliveryProgressText.textContent = `До бесплатной доставки осталось ${left} ₽`;
   }
 
@@ -401,21 +589,24 @@ function runAiChef(promptText) {
   let picked = MENU_ITEMS[0];
   let reason = 'Беспроигрышная классика с хрустящей корочкой и тянущимся сыром.';
 
-  if (q.includes('лосос') || q.includes('рыб') || q.includes('суши') || q.includes('ролл') || q.includes('лёгк') || q.includes('легк')) {
+  if (q.includes('компан') || q.includes('больш') || q.includes('сет')) {
+    picked = MENU_ITEMS.find((i) => i.id === 'set-tokyo-gold');
+    reason = 'Три топовых вида роллов (24 шт.) — хватит на всю компанию!';
+  } else if (q.includes('напит') || q.includes('пить') || q.includes('лимонад') || q.includes('морс')) {
+    picked = MENU_ITEMS.find((i) => i.id === 'drink-yuzu-mint');
+    reason = 'Освежающий японский цитрус юдзу и мята отлично дополнят заказ.';
+  } else if (q.includes('лосос') || q.includes('рыб') || q.includes('суши') || q.includes('ролл')) {
     picked = MENU_ITEMS.find((i) => i.id === 'philadelphia');
-    reason = 'Нежный лосось, сливочный сыр и свежий огурец — идеальный выбор.';
+    reason = 'Охлаждённый лосось и сливочный сыр — наш главный бестселлер.';
   } else if (q.includes('сыр')) {
     picked = MENU_ITEMS.find((i) => i.id === 'quattro-formaggi');
-    reason = 'Четыре вида благородного сыра на тонком тесте — очень нежно.';
+    reason = 'Четыре вида благородного сыра на тонком ферментированном тесте.';
   } else if (q.includes('вок') || q.includes('лапш') || q.includes('куриц') || q.includes('сытн')) {
     picked = MENU_ITEMS.find((i) => i.id === 'wok-chicken');
     reason = 'Горячая лапша удон с курицей терияки отлично насыщает.';
   } else if (q.includes('кревет') || q.includes('море') || q.includes('рис')) {
     picked = MENU_ITEMS.find((i) => i.id === 'tyahan-seafood');
     reason = 'Ароматный рис тяхан с тигровыми креветками и морепродуктами.';
-  } else if (q.includes('хруст') || q.includes('горяч') || q.includes('темпур')) {
-    picked = MENU_ITEMS.find((i) => i.id === 'tempura');
-    reason = 'Тёплые хрустящие роллы с икрой тобико и нежным крабом.';
   }
 
   els.aiStatusText.textContent = `Рекомендую: ${picked.name} (${picked.price} ₽)`;
@@ -435,31 +626,12 @@ function runAiChef(promptText) {
   });
 }
 
-// События интерфейса
-els.filterPills.addEventListener('click', (e) => {
-  const pill = e.target.closest('.pill');
-  if (!pill) return;
-  setFilter(pill.dataset.filter);
-});
-
-els.searchInput.addEventListener('input', (e) => {
-  state.search = e.target.value;
-  state.activeIndex = 0;
-  renderCarousel();
-});
-
-els.resetFilterBtn.addEventListener('click', () => {
-  state.search = '';
-  els.searchInput.value = '';
-  setFilter('all');
-});
-
+// События
 els.prevBtn.addEventListener('click', () => moveCarousel(-1));
 els.nextBtn.addEventListener('click', () => moveCarousel(1));
 
-// Клавиатура и свайп для карусели
 document.addEventListener('keydown', (e) => {
-  if (state.screen === 'menu' && els.aiModal.hidden && els.cartModal.hidden && els.deliveryModal.hidden) {
+  if (els.aiModal.hidden && els.cartModal.hidden && els.deliveryModal.hidden) {
     if (e.key === 'ArrowLeft') moveCarousel(-1);
     if (e.key === 'ArrowRight') moveCarousel(1);
   }
@@ -475,12 +647,56 @@ els.carouselTrack.addEventListener('touchstart', (e) => {
 
 els.carouselTrack.addEventListener('touchend', (e) => {
   const diff = e.changedTouches[0].clientX - touchStartX;
-  if (Math.abs(diff) > 40) {
-    moveCarousel(diff < 0 ? 1 : -1);
-  }
+  if (Math.abs(diff) > 40) moveCarousel(diff < 0 ? 1 : -1);
 }, { passive: true });
 
 window.addEventListener('resize', updateCarouselPositions);
+
+els.filterPills.addEventListener('click', (e) => {
+  const pill = e.target.closest('.pill');
+  if (!pill) return;
+  setFilter(pill.dataset.filter);
+});
+
+els.searchInput.addEventListener('input', (e) => {
+  state.search = e.target.value;
+  renderCatalog();
+});
+
+els.resetFilterBtn.addEventListener('click', () => {
+  state.search = '';
+  els.searchInput.value = '';
+  setFilter('all');
+});
+
+// Реактор -> фильтр каталога и скролл
+document.querySelectorAll('[data-category-action]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const action = btn.dataset.categoryAction;
+    if (action === 'delivery') {
+      openModal(els.deliveryModal);
+      return;
+    }
+    setFilter(action);
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Промо и быстрые добавления
+els.applyPromoBtn.addEventListener('click', () => {
+  applyPromoCode(PROMO_CODE);
+  openModal(els.cartModal);
+});
+
+els.promoApplyBtn.addEventListener('click', () => {
+  applyPromoCode(els.promoInput.value);
+});
+
+document.querySelectorAll('[data-quick-add]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    addToCart(btn.dataset.quickAdd);
+  });
+});
 
 // Выдвижное нижнее меню
 els.dockToggleBtn.addEventListener('click', () => {
@@ -492,30 +708,22 @@ els.dockBar.addEventListener('click', (e) => {
   const item = e.target.closest('.dock-item');
   if (!item) return;
   const nav = item.dataset.nav;
-  if (nav === 'menu' || nav === 'categories') {
-    switchScreen(nav);
-  } else if (nav === 'ai') {
+  if (nav === 'ai') {
     openModal(els.aiModal);
-  } else if (nav === 'cart') {
-    openModal(els.cartModal);
+    return;
   }
+  if (nav === 'cart') {
+    openModal(els.cartModal);
+    return;
+  }
+  const target = document.getElementById(nav);
+  if (target) target.scrollIntoView({ behavior: 'smooth' });
 });
 
-// Кнопки на экране «Разделы» с реактором
-document.querySelectorAll('[data-category-action]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const action = btn.dataset.categoryAction;
-    if (action === 'delivery') {
-      openModal(els.deliveryModal);
-      return;
-    }
-    switchScreen('menu');
-    setFilter(action);
-  });
+// Модалки
+[els.openAiBtn, els.heroAiBtn, els.contactsAiBtn].forEach((btn) => {
+  btn.addEventListener('click', () => openModal(els.aiModal));
 });
-
-// Верхние кнопки и закрытие модалок
-els.openAiBtn.addEventListener('click', () => openModal(els.aiModal));
 els.openCartBtn.addEventListener('click', () => openModal(els.cartModal));
 
 document.querySelectorAll('[data-close-modal]').forEach((btn) => {
@@ -530,7 +738,6 @@ document.querySelectorAll('[data-close-modal]').forEach((btn) => {
   });
 });
 
-// AI Шеф
 els.aiForm.addEventListener('submit', (e) => {
   e.preventDefault();
   runAiChef(els.aiInput.value);
@@ -538,12 +745,9 @@ els.aiForm.addEventListener('submit', (e) => {
 });
 
 document.querySelectorAll('[data-ai-prompt]').forEach((chip) => {
-  chip.addEventListener('click', () => {
-    runAiChef(chip.dataset.aiPrompt);
-  });
+  chip.addEventListener('click', () => runAiChef(chip.dataset.aiPrompt));
 });
 
-// Корзина
 els.cartList.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-qty-id]');
   if (!btn) return;
@@ -553,13 +757,16 @@ els.cartList.addEventListener('click', (e) => {
 els.checkoutForm.addEventListener('submit', (e) => {
   e.preventDefault();
   state.cart = {};
+  state.promoApplied = false;
+  els.promoInput.value = '';
   updateCartUI();
   closeModal(els.cartModal);
   showToast('Заказ принят! Курьер уже в пути (~35 мин)');
   els.checkoutForm.reset();
 });
 
-// Инициализация
+// Старт
 els.statCount.textContent = String(MENU_ITEMS.length);
 renderCarousel();
+renderCatalog();
 updateCartUI();
