@@ -4,16 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UMAMI PRIME — Премиальная доставка пиццы, суши и вок</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="fonts/inter.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
 
   <!-- Фиксированная шапка -->
-  <header class="site-header"><div class="contact-strip"><div class="container"><span>г. Казань, ул. Баумана, 44</span><span>Ежедневно 10:00–02:00</span><span><a class="call-link" href="tel:+78430004401" title="Позвонить по номеру +7 (843) 000-44-01">+7 (843) 000-44-01</a></span><span><a class="call-link" href="tel:+78430004402" title="Позвонить по номеру +7 (843) 000-44-02">+7 (843) 000-44-02</a></span><div class="messengers"><a href="https://wa.me/78430004401" target="_blank" rel="noopener" title="WhatsApp · демономер" aria-label="WhatsApp · демономер"><img src="images/whatsapp-brand.svg" alt=""></a><button type="button" data-dialog="maxInfo" aria-label="Связь в MAX" title="Связь в MAX"><img src="images/max-brand.png" alt=""></button></div></div></div>
+  <header class="site-header"><div class="contact-strip"><div class="container"><span>г. Казань, ул. Баумана, 44</span><span>Ежедневно 10:00–02:00</span><span><a class="call-link" href="tel:+78430004401" title="Позвонить по номеру +7 (843) 000-44-01">+7 (843) 000-44-01</a></span><span><a class="call-link" href="tel:+78430004402" title="Позвонить по номеру +7 (843) 000-44-02">+7 (843) 000-44-02</a></span><div class="messengers"><a href="https://wa.me/78430004401" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><img src="images/whatsapp-brand.svg" alt=""></a><button type="button" data-dialog="maxInfo" aria-label="Связь в MAX" title="Связь в MAX"><img src="images/max-brand.png" alt=""></button></div></div></div>
     <div class="container header-inner">
       <a href="#hero" class="brand-logo">
         <span class="brand-logo__mark"></span>
@@ -32,18 +30,8 @@
         <a href="#contacts">Доставка</a>
       </nav>
 
-      <div class="header-actions"><button class="club-button" data-dialog="club" id="clubButton">Бонусы / Войти</button>
-        <button class="icon-btn" id="openAiBtn" title="AI Шеф — подобрать блюдо" aria-label="Открыть AI Шефа">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12" />
-          </svg>
-        </button>
-        <button class="icon-btn icon-btn--cart" id="openCartBtn" title="Корзина" aria-label="Открыть корзину">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 7h12l-1 13H7L6 7z" />
-            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
-          </svg>
+      <div class="header-actions"><button class="club-button" data-dialog="club" id="clubButton">Зарегистрироваться и получить бонус</button>
+        <button class="club-button header-cart" id="openCartBtn" aria-label="Открыть корзину">Корзина
           <span class="cart-badge" id="cartBadge" hidden>0</span>
         </button>
       </div>
@@ -54,10 +42,6 @@
     <!-- 1. ГЛАВНЫЙ ЭКРАН (HERO) -->
     <section class="hero container" id="hero">
       <div class="hero__content">
-        <div class="hero__kicker">
-          <span class="pulse-dot"></span>
-          Скидка 15% на первый заказ · Промокод <b>UMAMI15</b>
-        </div>
         <h1 class="hero__title">Премиальная доставка пиццы, суши и вок</h1>
         <p class="hero__subtitle">
           Выберите любимое блюдо или попросите AI Шефа подобрать заказ по вкусу и бюджету
@@ -65,13 +49,12 @@
 
         <div class="hero__actions">
           <a href="#catalog" class="gold-primary-btn hero-btn">Выбрать блюдо</a>
-          <button class="gold-outline-btn hero-btn" id="heroAiBtn">Спросить AI Шефа</button>
+          <button class="gold-outline-btn hero-btn" id="heroAiBtn">AI-повар</button>
         </div>
 
-        <div class="hero__metrics facts"><div class="metric"><strong data-count="12400">12 400</strong><span>Доставили заказов</span></div><div class="metric"><strong data-count="35">35 мин</strong><span>Средняя доставка</span></div><div class="metric"><strong data-count="4.9">4,9 ★</strong><span>Оценка гостей</span></div><div class="metric"><strong data-count="2021">2021</strong><span>Открыли кухню</span></div><small>Показатели вымышлены для портфолио</small></div>
       </div>
 
-      <div class="hero__visual" aria-hidden="true">
+      <div class="hero__visual">
         <div class="hero-orbit hero-orbit--1"></div>
         <div class="hero-orbit hero-orbit--2"></div>
         <div class="hero-plate">
@@ -81,9 +64,9 @@
           <span>Хит недели</span>
           <strong>Пепперони · 540 ₽</strong>
         </div>
-        <div class="hero-float-card hero-float-card--bottom">
-          <span>Термоконтроль</span>
-          <strong>Приедет горячим</strong>
+        <div class="hero__kicker hero-discount">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Скидка 15% на первый заказ · Промокод &nbsp;<b>UMAMI15</b></span>
         </div>
       </div>
     </section>
@@ -101,7 +84,7 @@
       <section class="carousel-stage" aria-label="Карусель блюд">
         <div class="carousel-track" id="carouselTrack"></div>
 
-        <div class="holo-podium" aria-hidden="true"><svg viewBox="-205 -205 410 410" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="plinth"><stop stop-color="#f8d88c"/><stop offset=".08" stop-color="#7f6131"/><stop offset=".22" stop-color="#241e16"/><stop offset=".62" stop-color="#393025"/><stop offset="1" stop-color="#171410"/></radialGradient></defs><circle r="199" fill="url(#plinth)" stroke="#857047"/><circle class="podium-orbit" r="189" fill="none" stroke="#c7a361" stroke-width="8" stroke-dasharray="1 11"/><circle class="podium-orbit podium-orbit--reverse" r="160" fill="none" stroke="#c7a361" stroke-width="11" stroke-dasharray="44 55 27 68"/><circle r="139" fill="none" stroke="#c7a361" stroke-width="1" stroke-dasharray="none"/><circle class="podium-orbit" r="126" fill="none" stroke="#c7a361" stroke-width="4" stroke-dasharray="5 7"/><circle class="podium-orbit podium-orbit--reverse" r="104" fill="none" stroke="#c7a361" stroke-width="4" stroke-dasharray="43 37 25 59"/><circle r="69" fill="none" stroke="#c7a361" stroke-width="2" stroke-dasharray="none"/><circle class="podium-orbit" r="55" fill="none" stroke="#c7a361" stroke-width="6" stroke-dasharray="36 17"/><circle class="podium-orbit podium-orbit--reverse" r="40" fill="none" stroke="#c7a361" stroke-width="2" stroke-dasharray="15 8"/><circle class="podium-orbit" r="25" fill="none" stroke="#c7a361" stroke-width="4" stroke-dasharray="32 19"/><circle r="12" fill="#f3d495"/></svg>
+        <div class="holo-podium" aria-hidden="true"><svg viewBox="-205 -205 410 410" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="plinth"><stop stop-color="#f8d88c"/><stop offset=".08" stop-color="#7f6131"/><stop offset=".22" stop-color="#241e16"/><stop offset=".62" stop-color="#393025"/><stop offset="1" stop-color="#171410"/></radialGradient></defs><circle r="199" fill="url(#plinth)" stroke="#857047"/><circle style="--dash-period: -12" class="podium-orbit" r="189" fill="none" stroke="#c7a361" stroke-width="8" stroke-dasharray="1 11"/><circle style="--dash-period: -194" class="podium-orbit podium-orbit--reverse" r="160" fill="none" stroke="#c7a361" stroke-width="11" stroke-dasharray="44 55 27 68"/><circle r="139" fill="none" stroke="#c7a361" stroke-width="1" stroke-dasharray="none"/><circle style="--dash-period: -12" class="podium-orbit" r="126" fill="none" stroke="#c7a361" stroke-width="4" stroke-dasharray="5 7"/><circle style="--dash-period: -164" class="podium-orbit podium-orbit--reverse" r="104" fill="none" stroke="#c7a361" stroke-width="4" stroke-dasharray="43 37 25 59"/><circle r="69" fill="none" stroke="#c7a361" stroke-width="2" stroke-dasharray="none"/><circle style="--dash-period: -53" class="podium-orbit" r="55" fill="none" stroke="#c7a361" stroke-width="6" stroke-dasharray="36 17"/><circle style="--dash-period: -23" class="podium-orbit podium-orbit--reverse" r="40" fill="none" stroke="#c7a361" stroke-width="2" stroke-dasharray="15 8"/><circle style="--dash-period: -51" class="podium-orbit" r="25" fill="none" stroke="#c7a361" stroke-width="4" stroke-dasharray="32 19"/><circle r="12" fill="#f3d495"/></svg>
         </div>
       </section>
 
@@ -126,7 +109,6 @@
         <div>
           <span class="section-kicker">ПОЛНОЕ МЕНЮ</span>
           <h2 class="section-title">Выберите свой вкус</h2>
-          <p class="demo-hint">Изображения блюд — иллюстрации для портфолио</p>
         </div>
       </div>
 
@@ -153,7 +135,7 @@
       <div class="catalog-grid" id="catalogGrid"></div>
 
       <div class="carousel-empty" id="catalogEmpty" hidden>
-        <p>По вашему запросу блюд не найдено.</p>
+        <p>По вашему запросу блюд не найдено</p>
         <button class="gold-outline-btn" id="resetFilterBtn">Показать всё меню</button>
       </div>
     </section>
@@ -173,8 +155,8 @@
           <strong class="stat-card__value" id="statCount">16</strong>
         </div>
         <div class="stat-card">
-          <span class="stat-card__label">Среднее время</span>
-          <strong class="stat-card__value stat-card__value--gold">~35 мин</strong>
+          <span class="stat-card__label">Разделов меню</span>
+          <strong class="stat-card__value stat-card__value--gold">5</strong>
         </div>
         <div class="stat-card">
           <span class="stat-card__label">Бесплатно</span>
@@ -241,14 +223,14 @@
         <article class="promo-card promo-card--highlight">
           <span class="promo-tag">-15% ПЕРВЫЙ ЗАКАЗ</span>
           <h3>Скидка 15% по промокоду</h3>
-          <p>Активируйте промокод <strong>UMAMI15</strong> в корзине и получите скидку на всё меню.</p>
+          <p>Активируйте промокод <strong>UMAMI15</strong> в корзине и получите скидку на всё меню</p>
           <button class="gold-outline-btn" id="applyPromoBtn">Применить UMAMI15</button>
         </article>
 
         <article class="promo-card"><span class="promo-tag">В ДЕНЬ РОЖДЕНИЯ</span><h3>Скидка 20% именинникам</h3><p>Выберите любимые блюда за три дня до праздника или в течение трёх дней после</p><button class="gold-outline-btn" data-dialog="birthday">Условия скидки</button></article><article class="promo-card"><span class="promo-tag">ДЛЯ КОМАНД</span><h3>Заказ в офис</h3><p>Соберём пиццу, роллы и вок на встречу от 5 гостей</p><button class="gold-outline-btn" data-dialog="corporate">Рассчитать заказ</button></article><article class="promo-card"><span class="promo-tag">КЛУБ UMAMI</span><h3>300 бонусов при регистрации</h3><p>Возвращаем 5% с заказов. Один бонус равен одному рублю</p><button class="gold-outline-btn" data-dialog="club">Открыть бонусную карту</button></article><article class="promo-card">
           <span class="promo-tag">КОМБО НА ДВОИХ</span>
           <h3>Пицца + Филадельфия</h3>
-          <p>Хит-дуэт «Пятый вкус» со скидкой 18% — идеально для уютного вечера.</p>
+          <p>Пицца «Пепперони» и ролл «Филадельфия Классик» в одном наборе</p>
           <button class="gold-outline-btn" data-quick-add="combo-fifth">Добавить за 950 ₽</button>
         </article>
 
@@ -273,11 +255,11 @@
       <div class="features-grid">
         <div class="feature-card">
           <strong>Свежая рыба</strong>
-          <p>Охлаждённый лосось и тигровые креветки — никакой глубокой заморозки.</p>
+          <p>Охлаждённый лосось и тигровые креветки — никакой глубокой заморозки</p>
         </div>
         <div class="feature-card">
           <strong>Тесто 48 часов</strong>
-          <p>Ферментируем тесто для пиццы двое суток, чтобы бортик был хрустящим и лёгким.</p>
+          <p>Ферментируем тесто для пиццы двое суток, чтобы бортик был хрустящим и лёгким</p>
         </div>
         <div class="feature-card">
           <strong>Умный подбор</strong>
@@ -285,7 +267,7 @@
         </div>
         <div class="feature-card">
           <strong>Контроль температуры</strong>
-          <p>Отдельные термоотсеки для горячей пиццы/вок и прохладных роллов.</p>
+          <p>Отдельные термоотсеки для горячей пиццы/вок и прохладных роллов</p>
         </div>
       </div>
     </section>
@@ -295,33 +277,31 @@
       <div class="section-head">
         <div>
           <span class="section-kicker">ОБРАТНАЯ СВЯЗЬ</span>
-          <h2 class="section-title">Отзывы гостей</h2><p class="demo-hint">Примеры отзывов для портфолио · имена и заказы вымышлены</p>
+          <h2 class="section-title">Отзывы гостей</h2>
         </div>
       </div>
 
-      <div class="reviews-grid">
-        <article class="review-card">
+      <p>Примеры отзывов</p>
+      <div class="reviews-grid" id="reviewList"><article class="review-card">
           <div class="review-card__top">
             <strong>Мария К.</strong>
-            <span class="review-stars">★★★★★ 5.0</span>
+            <span class="review-stars" aria-label="5 из 5">★★★★★</span>
           </div>
           <p>«Заказывали комбо с Пепперони и Филадельфией. Пицца приехала обжигающе горячей за 29 минут, а роллы прохладные и с большим слоем лосося!»</p>
           <span class="review-meta">Заказ: Комбо «Пятый вкус»</span>
         </article>
-
-        <article class="review-card">
+<article class="review-card">
           <div class="review-card__top">
             <strong>Дмитрий В.</strong>
-            <span class="review-stars">★★★★★ 5.0</span>
+            <span class="review-stars" aria-label="5 из 5">★★★★★</span>
           </div>
           <p>«Очень удобный сайт — не знал, что выбрать, нажал на AI Шефа, и он посоветовал Тяхан с морепродуктами. Теперь беру его постоянно.»</p>
           <span class="review-meta">Заказ: Тяхан с морепродуктами</span>
         </article>
-
-        <article class="review-card">
+<article class="review-card">
           <div class="review-card__top">
             <strong>Алина С.</strong>
-            <span class="review-stars">★★★★★ 5.0</span>
+            <span class="review-stars" aria-label="5 из 5">★★★★★</span>
           </div>
           <p>«Сет Токио Голд и лимонад юдзу-мята — восторг! Промокод UMAMI15 сразу сработал в корзине, получилось очень выгодно.»</p>
           <span class="review-meta">Заказ: Сет «Токио Голд»</span>
@@ -329,6 +309,14 @@
 <article class="review-card"><div class="review-card__top"><strong>Тимур</strong><span class="review-stars" aria-label="5 из 5">★★★★★</span></div><p>«Взяли дуэт в офис: мне рис с креветками, коллеге лапшу. Обе коробочки подписаны»</p><span class="review-meta">Дуэт «Вок-Экспресс»</span></article>
 <article class="review-card"><div class="review-card__top"><strong>Софья</strong><span class="review-stars" aria-label="5 из 5">★★★★★</span></div><p>«Заказывали домой две пиццы. Маргарита понравилась детям больше всего»</p><span class="review-meta">Маргарита Гурме</span></article>
 <article class="review-card"><div class="review-card__top"><strong>Илья</strong><span class="review-stars" aria-label="5 из 5">★★★★★</span></div><p>«Взял вок на обед. Удобно, что в меню виден вес порции»</p><span class="review-meta">Удон с курицей</span></article>
+<article class="review-card"><div class="review-card__top"><strong>Екатерина</strong><span class="review-stars" aria-label="5 из 5">★★★★★</span></div><p>«Сырная начинка нежная, а бортики хрустящие»</p><span class="review-meta">Заказ: Четыре сыра</span></article>
+<article class="review-card"><div class="review-card__top"><strong>Андрей</strong><span class="review-stars" aria-label="5 из 5">★★★★★</span></div><p>«Приятная кислинка, особенно хорошо к пицце»</p><span class="review-meta">Заказ: Облепиховый морс</span></article>
+<article class="review-card"><div class="review-card__top"><strong>Ольга</strong><span class="review-stars" aria-label="5 из 5">★★★★★</span></div><p>«В роллах понравился острый соус и свежий огурец»</p><span class="review-meta">Заказ: Спайси Лосось</span></article>
+<article class="review-card"><div class="review-card__top"><strong>Виктория</strong><span class="review-stars" aria-label="5 из 5">★★★★★</span></div><p>«Вкус цитруса хорошо сочетается с мятой»</p><span class="review-meta">Заказ: Лимонад Юдзу-Мята</span></article></div>
+
+      <div class="review-controls" hidden>
+        <span id="reviewRange" role="status"></span>
+        <button type="button" class="gold-outline-btn" id="moreReviews" aria-controls="reviewList">Посмотреть больше →</button>
       </div>
     </section>
 
@@ -337,13 +325,8 @@
       <div class="contacts-panel">
         <div class="contacts-panel__info">
           <span class="section-kicker">ДОСТАВКА И КОНТАКТЫ</span>
-          <h2 class="section-title">Всегда на связи</h2>
-          <p class="contacts-desc">Демонстрационные контакты для портфолио. Заказы с этой страницы не отправляются</p>
-          <div class="contacts-list">
-            <div><span>Телефон</span><strong><a class="call-link" href="tel:+78430004401" title="Позвонить по номеру +7 (843) 000-44-01">+7 (843) 000-44-01</a> · <a class="call-link" href="tel:+78430004402" title="Позвонить по номеру +7 (843) 000-44-02">+7 (843) 000-44-02</a></strong></div>
-            <div><span>Кухня и самовывоз</span><strong>г. Казань, ул. Баумана, 44</strong></div>
-            <div><span>Почта для заказов</span><strong>hello@umami.example</strong></div>
-          </div>
+          <h2 class="section-title">Доставка по Казани</h2>
+          <div class="contacts-list"><div><span>Адрес кухни</span><strong>г. Казань, ул. Баумана, 44</strong></div><div><span>Время работы</span><strong>Ежедневно 10:00–02:00</strong></div><div><span>Телефоны</span><strong><a class="call-link" href="tel:+78430004401" title="Позвонить по номеру +7 (843) 000-44-01">+7 (843) 000-44-01</a><br><a class="call-link" href="tel:+78430004402" title="Позвонить по номеру +7 (843) 000-44-02">+7 (843) 000-44-02</a></strong></div></div>
         </div>
 
         <div class="contacts-panel__card">
@@ -360,49 +343,44 @@
   </main>
 
   <footer class="restaurant-footer"><div class="container footer-grid">
-<div><h2>UMAMI PRIME</h2><p>Пицца, суши и вок в Казани</p><p>г. Казань, ул. Баумана, 44<br>Ежедневно 10:00–02:00</p><p><span><a class="call-link" href="tel:+78430004401" title="Позвонить по номеру +7 (843) 000-44-01">+7 (843) 000-44-01</a></span><br><span><a class="call-link" href="tel:+78430004402" title="Позвонить по номеру +7 (843) 000-44-02">+7 (843) 000-44-02</a></span></p></div>
+<div><h2>UMAMI PRIME</h2><p>Пицца, суши и вок в Казани</p><div class="messengers"><a href="https://wa.me/78430004401" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><img src="images/whatsapp-brand.svg" alt=""></a><button type="button" data-dialog="maxInfo" aria-label="Связь в MAX" title="Связь в MAX"><img src="images/max-brand.png" alt=""></button></div></div>
 <nav aria-label="Разделы меню"><h3>Меню</h3><a href="#catalog" data-footer-filter="pizza">Пицца</a><a href="#catalog" data-footer-filter="sushi">Роллы</a><a href="#catalog" data-footer-filter="wok">Вок</a><a href="#catalog" data-footer-filter="combo">Сеты</a><a href="#catalog" data-footer-filter="drink">Напитки</a></nav>
 <div><h3>Гостям</h3><button data-dialog="nutrition">КБЖУ и аллергены</button><button data-dialog="privacy">Политика конфиденциальности</button><button data-dialog="corporate">Корпоративный заказ</button><a href="#promos">Акции и выгода</a></div>
-<div><h3>Реквизиты</h3><p>ООО «Умами Прайм»<br>ИНН 1655000000<br>ОГРН 1211600000000</p><small>Компания, реквизиты и контакты вымышлены для портфолио</small></div>
+
 </div></footer>
 
   <!-- МОДАЛЬНОЕ ОКНО: AI ШЕФ -->
   <div class="modal-backdrop" id="aiModal" hidden>
     <div class="modal-card modal-card--ai" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
       <div class="modal-head">
-        <h2 id="aiModalTitle">AI Шеф UMAMI PRIME</h2>
+        <h2 id="aiModalTitle">AI-повар · заказ на компанию</h2>
         <button class="close-btn" data-close-modal="aiModal" aria-label="Закрыть">×</button>
       </div>
 
-      <div class="ai-orb-stage">
-        <div class="ai-orb">
-          <div class="ai-orb__arc ai-orb__arc--1"></div>
-          <div class="ai-orb__arc ai-orb__arc--2"></div>
-          <div class="ai-orb__sphere"></div>
+      <fieldset class="chef-drinks"><legend>Нужны ли вам напитки?</legend>
+        <div id="chefDrinks"></div>
+      </fieldset>
+      <form class="chef-form" id="aiForm">
+        <div class="chef-setting" role="group" aria-labelledby="guestsLabel">
+          <strong id="guestsLabel">Количество гостей</strong>
+          <div class="chef-counter" data-setting="guests" data-min="1" data-step-size="1">
+            <button type="button" data-direction="-1" aria-label="Убрать гостя" disabled>−</button>
+            <output id="guestsCount" aria-labelledby="guestsLabel">1</output>
+            <button type="button" data-direction="1" aria-label="Добавить гостя">+</button>
+          </div>
         </div>
-        <p class="ai-status" id="aiStatusText" aria-live="polite">AI Шеф готов</p>
-        <p class="ai-subtitle" id="aiReplyText">Подберу блюда из меню по цене и вкусу. Могу также показать состав, КБЖУ или условия доставки</p>
-      </div>
-
-      <div class="ai-chips"><button class="ai-chip" data-ai-prompt="до 550 ₽">До 550 ₽</button><button class="ai-chip" data-ai-prompt="КБЖУ Пепперони">КБЖУ пепперони</button><button class="ai-chip" data-ai-prompt="Условия доставки">Доставка</button>
-        <button class="ai-chip" data-ai-prompt="Хочу что-то острое">Острое</button>
-        <button class="ai-chip" data-ai-prompt="Посоветуй с лососем">С лососем</button>
-        <button class="ai-chip" data-ai-prompt="Сет на компанию">На компанию</button>
-        <button class="ai-chip" data-ai-prompt="Сытный вок">Сытный вок</button>
-      </div>
-
-      <div class="ai-suggestion" id="aiSuggestion" hidden></div>
-
-      <form class="ai-form" id="aiForm">
-        <input type="text" id="aiInput" placeholder="Задайте вопрос" autocomplete="off" />
-        <button type="submit" class="ai-send-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m22 2-7 20-4-9-9-4z" />
-            <path d="M22 2 11 13" />
-          </svg>
-          <span>Отправить</span>
-        </button>
+        <div class="chef-setting" role="group" aria-labelledby="budgetLabel">
+          <strong id="budgetLabel">Бюджет на блюда</strong>
+          <div class="chef-counter" data-setting="budget" data-min="500" data-step-size="50">
+            <button type="button" data-direction="-1" aria-label="Уменьшить бюджет на 50 ₽" disabled>−</button>
+            <output id="budgetCount" aria-labelledby="budgetLabel">500</output> ₽
+            <button type="button" data-direction="1" aria-label="Увеличить бюджет на 50 ₽">+</button>
+          </div>
+        </div>
+        <button type="submit" class="gold-primary-btn">Подобрать варианты</button>
       </form>
+      <p class="chef-status" id="aiStatusText" role="status"></p>
+      <div id="aiSuggestion" hidden></div>
     </div>
   </div>
 
@@ -448,8 +426,8 @@
         </div>
 
         <form class="checkout-form" id="checkoutForm">
-          <p class="demo-hint">Это демозаказ для портфолио. Оплата и личные данные не нужны</p>
-          <button type="submit" class="gold-primary-btn">Попробовать демозаказ</button>
+          <p class="demo-hint">Расчёт действует в этом браузере. Заказ в ресторан не отправляется</p>
+          <button type="submit" class="gold-primary-btn">Завершить расчёт</button>
         </form>
       </div>
     </div>
@@ -465,7 +443,7 @@
       <div class="delivery-info">
         <div class="delivery-info__item">
           <strong>Время доставки</strong>
-          <p>От 30 до 45 минут. Пицца и вок приезжают в термосумках горячими.</p>
+          <p>От 30 до 45 минут. Пицца и вок приезжают в термосумках горячими</p>
         </div>
         <div class="delivery-info__item">
           <strong>Стоимость</strong>
@@ -473,17 +451,18 @@
         </div>
         <div class="delivery-info__item">
           <strong>Режим работы</strong>
-          <p>Ежедневно с 10:00 до 02:00.</p>
+          <p>Ежедневно с 10:00 до 02:00</p>
         </div>
       </div>
     </div>
   </div>
 
   <dialog id="club" class="club-dialog" aria-labelledby="clubTitle"><div class="modal-head"><h2 id="clubTitle">Бонусная карта</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>300 бонусов при регистрации и 5% с оплаченной стоимости блюд. Бонусами можно покрыть до 30% суммы после скидки</p>
-<div id="clubGuest"><form id="phoneForm"><label>Номер телефона<input type="tel" name="phone" placeholder="+7 (999) 123-45-67" autocomplete="tel" required></label><label>Пароль для этой карты<input type="password" name="password" minlength="8" maxlength="128" autocomplete="current-password" placeholder="Минимум 8 символов" required></label><small>Пробная регистрация на этом устройстве. Можно использовать вымышленный номер</small><button class="gold-primary-btn" name="intent" value="register">Зарегистрироваться</button><button class="gold-outline-btn" name="intent" value="login">Войти по телефону</button></form><details><summary>Вход по старой демо-карте</summary><form id="login"><label>Номер прежней карты<input name="card" pattern="[0-9]{8}" required></label><button class="gold-outline-btn">Войти</button></form></details></div>
+<div id="clubGuest"><form id="phoneForm"><label>Номер телефона<input type="tel" name="phone" placeholder="+7 (999) 123-45-67" autocomplete="tel" required></label><label>Пароль для этой карты<input type="password" name="password" minlength="4" maxlength="128" autocomplete="current-password" placeholder="Минимум 4 символа" required></label><small>Карта сохраняется на этом устройстве</small><button class="gold-primary-btn" name="intent" value="register">Зарегистрироваться</button><button class="gold-outline-btn" name="intent" value="login">Войти по телефону</button></form><details><summary>Вход по старой карте</summary><form id="login"><label>Номер прежней карты<input name="card" pattern="[0-9]{8}" required></label><button class="gold-outline-btn">Войти</button></form></details></div>
 <div id="clubMember" hidden><p>Карта № <strong id="memberId"></strong></p><p class="balance"><strong id="balance"></strong> бонусов</p><button id="leave" class="gold-outline-btn">Выйти</button></div>
-<small>Демо-карта действует только в этом браузере. Для входа в новую карту используйте телефон и пароль</small><p role="status" id="clubStatus"></p></dialog><dialog id="birthday" class="club-dialog" aria-labelledby="birthdayTitle"><div class="modal-head"><h2 id="birthdayTitle">Скидка ко дню рождения</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>Скидка 20% на блюда в течение семи дней: в день рождения, за три дня до и три дня после. Доставка оплачивается отдельно. На один заказ действует один промокод</p><p>В демоверсии дату рождения можно не указывать</p><button class="gold-primary-btn" id="applyBirthday">Применить BDAY20</button></dialog><dialog id="corporate" class="club-dialog" aria-labelledby="corporateTitle"><div class="modal-head"><h2 id="corporateTitle">Корпоративный заказ</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>Соберём заказ на встречу от 5 человек. Укажите число гостей и удобную дату, чтобы подготовить демозаявку</p><form id="corpForm"><label>Число гостей<input type="number" name="guests" min="5" max="999" value="10" required></label><label>Дата встречи<input type="date" name="day" required></label><label>Пожелания к меню<textarea name="note" rows="2" placeholder="Например, три пиццы без мяса"></textarea></label><button class="gold-primary-btn">Подготовить демозаявку</button></form><p id="corpResult" role="status"></p></dialog><dialog id="nutrition" class="club-dialog" aria-labelledby="nutritionTitle"><div class="modal-head"><h2 id="nutritionTitle">КБЖУ и аллергены</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>КБЖУ — калории, белки, жиры и углеводы. Вес порции указан в меню. В меню приведены ориентиры по похожим рецептам на 100 г. Для напитков источники также указывают 100 г. Точные значения зависят от рецептуры кухни</p><details><summary>Пепперони · ≈ 287,5 ккал</summary><p>Б 11,3 · Ж 13,1 · У 29 г на 100 г</p><p><a href="https://cornelipizza.ru/include/Cornelipizza_The_energy_value.pdf" target="_blank" rel="noopener">Corneli Pizza · Пепперони</a></p></details><details><summary>Четыре сыра · ≈ 265,1 ккал</summary><p>Б 11,5 · Ж 8,8 · У 33,2 г на 100 г</p><p><a href="https://cornelipizza.ru/include/Cornelipizza_The_energy_value.pdf" target="_blank" rel="noopener">Corneli Pizza · 4 сыра</a></p></details><details><summary>Маргарита Гурме · ≈ 235 ккал</summary><p>Б 9,8 · Ж 7,6 · У 30,5 г на 100 г</p><p><a href="https://cornelipizza.ru/include/Cornelipizza_The_energy_value.pdf" target="_blank" rel="noopener">Corneli Pizza · Маргарита</a></p></details><details><summary>Мясная BBQ · ≈ 257,8 ккал</summary><p>Б 11,3 · Ж 9,6 · У 29,7 г на 100 г</p><p><a href="https://cornelipizza.ru/include/Cornelipizza_The_energy_value.pdf" target="_blank" rel="noopener">Corneli Pizza · Мясная, другой соус</a></p></details><details><summary>Филадельфия Классик · ≈ 168 ккал</summary><p>Б 6,2 · Ж 7,7 · У 18,5 г на 100 г</p><p><a href="https://sochiparkhotel.ru/upload/medialibrary/0fc/rgzzw236i0mje1vpbd56s6ub32y6h1rm.pdf" target="_blank" rel="noopener">Сочи Парк Отель · Филадельфия</a></p></details><details><summary>Калифорния и Темпура · ≈ 193,3 ккал</summary><p>Б 4,6 · Ж 5,9 · У 30,6 г на 100 г</p><p><a href="https://magicroll.ru/surgut/rolly-tempura/roll-kaliforniia-tempura" target="_blank" rel="noopener">Magic Roll · Калифорния темпура</a></p></details><details><summary>Золотой Дракон · ≈ 173,8 ккал</summary><p>Б 5,2 · Ж 7,4 · У 21,6 г на 100 г</p><p><a href="https://sochiparkhotel.ru/upload/medialibrary/0fc/rgzzw236i0mje1vpbd56s6ub32y6h1rm.pdf" target="_blank" rel="noopener">Сочи Парк Отель · Дракон с угрём</a></p></details><details><summary>Спайси Лосось · ≈ 206,8 ккал</summary><p>Б 6,4 · Ж 12,7 · У 16,8 г на 100 г</p><p><a href="https://sochiparkhotel.ru/upload/medialibrary/0fc/rgzzw236i0mje1vpbd56s6ub32y6h1rm.pdf" target="_blank" rel="noopener">Сочи Парк Отель · Спайси ролл с лососем</a></p></details><details><summary>Удон с курицей Терияки · ≈ 185,6 ккал</summary><p>Б 6,9 · Ж 5,9 · У 26,1 г на 100 г</p><p><a href="https://ninjafood.su/sostav/pishchevaya-i-energeticheskaya-tsennost-produktsii-wok.pdf" target="_blank" rel="noopener">Ninja Food · Удон с курицей, соус может отличаться</a></p></details><details><summary>Тяхан с морепродуктами · ≈ 217 ккал</summary><p>Б 9 · Ж 7 · У 29 г на 100 г</p><p><a href="https://frontend-team-payments.static.kube.223-2-223.ru/tanuki/product/tahan-s-moreproduktami/" target="_blank" rel="noopener">Тануки · Тяхан с морепродуктами</a></p></details><details><summary>Фунчоза с говядиной · ≈ 122,6 ккал</summary><p>Б 4,2 · Ж 5,8 · У 13,3 г на 100 г</p><p><a href="https://ninjafood.su/sostav/pishchevaya-i-energeticheskaya-tsennost-produktsii-wok.pdf" target="_blank" rel="noopener">Ninja Food · Фунчоза с говядиной</a></p></details><details><summary>Облепиховый морс · ≈ 43,2 ккал</summary><p>Б 0,2 · Ж 0,8 · У 8,8 г на 100 г</p><p><a href="https://vkusvill.ru/goods/mors-oblepikhovyy-98070/" target="_blank" rel="noopener">ВкусВилл · Морс облепиховый</a></p></details><details><summary>Лимонад Юдзу-Мята · ≈ 31 ккал</summary><p>Б 0 · Ж н/д · У 7,7 г на 100 г</p><p><a href="https://vkusvill.ru/goods/limonad-yudzu-klubnika-400-ml-122147/" target="_blank" rel="noopener">ВкусВилл · Лимонад юдзу-клубника, другой сироп</a></p></details><details><summary>Комбо «Пятый вкус» · ≈ 251,2 ккал</summary><p>Б 9,8 · Ж 11,5 · У 25,8 г на 100 г</p><p>Оценка по пропорциям отдельных порций: <a href="https://cornelipizza.ru/include/Cornelipizza_The_energy_value.pdf" target="_blank" rel="noopener">Corneli Pizza · Пепперони</a> (620 г); <a href="https://sochiparkhotel.ru/upload/medialibrary/0fc/rgzzw236i0mje1vpbd56s6ub32y6h1rm.pdf" target="_blank" rel="noopener">Сочи Парк Отель · Филадельфия</a> (270 г)</p></details><details><summary>Дуэт «Вок-Экспресс» · ≈ 201,1 ккал</summary><p>Б 7,9 · Ж 6,5 · У 27,5 г на 100 г</p><p>Оценка по пропорциям отдельных порций: <a href="https://ninjafood.su/sostav/pishchevaya-i-energeticheskaya-tsennost-produktsii-wok.pdf" target="_blank" rel="noopener">Ninja Food · Удон с курицей, соус может отличаться</a> (340 г); <a href="https://frontend-team-payments.static.kube.223-2-223.ru/tanuki/product/tahan-s-moreproduktami/" target="_blank" rel="noopener">Тануки · Тяхан с морепродуктами</a> (330 г)</p></details><details><summary>Сет «Токио Голд» · ≈ 178,7 ккал</summary><p>Б 5,3 · Ж 7 · У 23,7 г на 100 г</p><p>Оценка по пропорциям отдельных порций: <a href="https://sochiparkhotel.ru/upload/medialibrary/0fc/rgzzw236i0mje1vpbd56s6ub32y6h1rm.pdf" target="_blank" rel="noopener">Сочи Парк Отель · Филадельфия</a> (270 г); <a href="https://magicroll.ru/surgut/rolly-tempura/roll-kaliforniia-tempura" target="_blank" rel="noopener">Magic Roll · Калифорния темпура</a> (295 г); <a href="https://sochiparkhotel.ru/upload/medialibrary/0fc/rgzzw236i0mje1vpbd56s6ub32y6h1rm.pdf" target="_blank" rel="noopener">Сочи Парк Отель · Дракон с угрём</a> (285 г)</p></details><p>В рецептах встречаются пшеница, молоко, рыба, ракообразные, соя и кунжут. Полный состав и возможные следы аллергенов уточняют у кухни перед заказом</p></dialog><dialog id="privacy" class="club-dialog" aria-labelledby="privacyTitle"><div class="modal-head"><h2 id="privacyTitle">Политика демоверсии</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>Номер демо-карты, баланс и текущий вход сохраняются в памяти браузера на этом устройстве. Для новых карт сохраняются отпечаток номера телефона и проверочное значение пароля. SMS не отправляются</p><p>Корзина и корпоративная заявка существуют только на открытой странице. Сайт не передаёт их ресторану. Данные бонусной карты можно удалить, очистив данные сайта в браузере</p></dialog>
-  <dialog id="maxInfo" class="club-dialog" aria-labelledby="maxTitle"><div class="modal-head"><h2 id="maxTitle">Связь в MAX</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>Контакты кухни демонстрационные. Здесь откроется чат, когда появится ссылка на профиль ресторана в MAX</p></dialog><div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<small>Карта действует только в этом браузере. Для входа в новую карту используйте телефон и пароль</small><p role="status" id="clubStatus"></p></dialog><dialog id="birthday" class="club-dialog" aria-labelledby="birthdayTitle"><div class="modal-head"><h2 id="birthdayTitle">Скидка ко дню рождения</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>Скидка 20% на блюда в течение семи дней: в день рождения, за три дня до и три дня после. Доставка оплачивается отдельно. На один заказ действует один промокод</p><button class="gold-primary-btn" id="applyBirthday">Применить BDAY20</button></dialog><dialog id="corporate" class="club-dialog" aria-labelledby="corporateTitle"><div class="modal-head"><h2 id="corporateTitle">Корпоративный заказ</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>Соберём заказ на встречу от 5 человек. Укажите число гостей и удобную дату, чтобы подготовить заявку</p><form id="corpForm"><label>Число гостей<input type="number" name="guests" min="5" max="999" value="10" required></label><label>Дата встречи<input type="date" name="day" required></label><label>Пожелания к меню<textarea name="note" rows="2" placeholder="Например, три пиццы без мяса"></textarea></label><button class="gold-primary-btn">Подготовить заявку</button></form><p id="corpResult" role="status"></p></dialog><dialog id="nutrition" class="club-dialog" aria-labelledby="nutritionTitle"><div class="modal-head"><h2 id="nutritionTitle"><button type="button" class="nutrition-toggle" aria-label="Закрыть КБЖУ и аллергены" data-dismiss>КБЖУ и аллергены</button></h2></div><p>КБЖУ — калории, белки, жиры и углеводы. Вес порции указан в меню. В меню приведены ориентиры по похожим рецептам на 100 г. Для напитков источники также указывают 100 г. Точные значения зависят от рецептуры кухни</p><details><summary>Пепперони · ≈ 287,5 ккал</summary><p>Б 11,3 · Ж 13,1 · У 29 г на 100 г</p><p><a href="https://cornelipizza.ru/include/Cornelipizza_The_energy_value.pdf" target="_blank" rel="noopener">Corneli Pizza · Пепперони</a></p></details><details><summary>Четыре сыра · ≈ 265,1 ккал</summary><p>Б 11,5 · Ж 8,8 · У 33,2 г на 100 г</p><p><a href="https://cornelipizza.ru/include/Cornelipizza_The_energy_value.pdf" target="_blank" rel="noopener">Corneli Pizza · 4 сыра</a></p></details><details><summary>Маргарита Гурме · ≈ 235 ккал</summary><p>Б 9,8 · Ж 7,6 · У 30,5 г на 100 г</p><p><a href="https://cornelipizza.ru/include/Cornelipizza_The_energy_value.pdf" target="_blank" rel="noopener">Corneli Pizza · Маргарита</a></p></details><details><summary>Мясная BBQ · ≈ 257,8 ккал</summary><p>Б 11,3 · Ж 9,6 · У 29,7 г на 100 г</p><p><a href="https://cornelipizza.ru/include/Cornelipizza_The_energy_value.pdf" target="_blank" rel="noopener">Corneli Pizza · Мясная, другой соус</a></p></details><details><summary>Филадельфия Классик · ≈ 168 ккал</summary><p>Б 6,2 · Ж 7,7 · У 18,5 г на 100 г</p><p><a href="https://sochiparkhotel.ru/upload/medialibrary/0fc/rgzzw236i0mje1vpbd56s6ub32y6h1rm.pdf" target="_blank" rel="noopener">Сочи Парк Отель · Филадельфия</a></p></details><details><summary>Калифорния и Темпура · ≈ 193,3 ккал</summary><p>Б 4,6 · Ж 5,9 · У 30,6 г на 100 г</p><p><a href="https://magicroll.ru/surgut/rolly-tempura/roll-kaliforniia-tempura" target="_blank" rel="noopener">Magic Roll · Калифорния темпура</a></p></details><details><summary>Золотой Дракон · ≈ 173,8 ккал</summary><p>Б 5,2 · Ж 7,4 · У 21,6 г на 100 г</p><p><a href="https://sochiparkhotel.ru/upload/medialibrary/0fc/rgzzw236i0mje1vpbd56s6ub32y6h1rm.pdf" target="_blank" rel="noopener">Сочи Парк Отель · Дракон с угрём</a></p></details><details><summary>Спайси Лосось · ≈ 206,8 ккал</summary><p>Б 6,4 · Ж 12,7 · У 16,8 г на 100 г</p><p><a href="https://sochiparkhotel.ru/upload/medialibrary/0fc/rgzzw236i0mje1vpbd56s6ub32y6h1rm.pdf" target="_blank" rel="noopener">Сочи Парк Отель · Спайси ролл с лососем</a></p></details><details><summary>Удон с курицей Терияки · ≈ 185,6 ккал</summary><p>Б 6,9 · Ж 5,9 · У 26,1 г на 100 г</p><p><a href="https://ninjafood.su/sostav/pishchevaya-i-energeticheskaya-tsennost-produktsii-wok.pdf" target="_blank" rel="noopener">Ninja Food · Удон с курицей, соус может отличаться</a></p></details><details><summary>Тяхан с морепродуктами · ≈ 217 ккал</summary><p>Б 9 · Ж 7 · У 29 г на 100 г</p><p><a href="https://frontend-team-payments.static.kube.223-2-223.ru/tanuki/product/tahan-s-moreproduktami/" target="_blank" rel="noopener">Тануки · Тяхан с морепродуктами</a></p></details><details><summary>Фунчоза с говядиной · ≈ 122,6 ккал</summary><p>Б 4,2 · Ж 5,8 · У 13,3 г на 100 г</p><p><a href="https://ninjafood.su/sostav/pishchevaya-i-energeticheskaya-tsennost-produktsii-wok.pdf" target="_blank" rel="noopener">Ninja Food · Фунчоза с говядиной</a></p></details><details><summary>Облепиховый морс · ≈ 43,2 ккал</summary><p>Б 0,2 · Ж 0,8 · У 8,8 г на 100 г</p><p><a href="https://vkusvill.ru/goods/mors-oblepikhovyy-98070/" target="_blank" rel="noopener">ВкусВилл · Морс облепиховый</a></p></details><details><summary>Лимонад Юдзу-Мята · ≈ 31 ккал</summary><p>Б 0 · Ж н/д · У 7,7 г на 100 г</p><p><a href="https://vkusvill.ru/goods/limonad-yudzu-klubnika-400-ml-122147/" target="_blank" rel="noopener">ВкусВилл · Лимонад юдзу-клубника, другой сироп</a></p></details><details><summary>Комбо «Пятый вкус» · ≈ 251,2 ккал</summary><p>Б 9,8 · Ж 11,5 · У 25,8 г на 100 г</p><p>Оценка по пропорциям отдельных порций: <a href="https://cornelipizza.ru/include/Cornelipizza_The_energy_value.pdf" target="_blank" rel="noopener">Corneli Pizza · Пепперони</a> (620 г); <a href="https://sochiparkhotel.ru/upload/medialibrary/0fc/rgzzw236i0mje1vpbd56s6ub32y6h1rm.pdf" target="_blank" rel="noopener">Сочи Парк Отель · Филадельфия</a> (270 г)</p></details><details><summary>Дуэт «Вок-Экспресс» · ≈ 201,1 ккал</summary><p>Б 7,9 · Ж 6,5 · У 27,5 г на 100 г</p><p>Оценка по пропорциям отдельных порций: <a href="https://ninjafood.su/sostav/pishchevaya-i-energeticheskaya-tsennost-produktsii-wok.pdf" target="_blank" rel="noopener">Ninja Food · Удон с курицей, соус может отличаться</a> (340 г); <a href="https://frontend-team-payments.static.kube.223-2-223.ru/tanuki/product/tahan-s-moreproduktami/" target="_blank" rel="noopener">Тануки · Тяхан с морепродуктами</a> (330 г)</p></details><details><summary>Сет «Токио Голд» · ≈ 178,7 ккал</summary><p>Б 5,3 · Ж 7 · У 23,7 г на 100 г</p><p>Оценка по пропорциям отдельных порций: <a href="https://sochiparkhotel.ru/upload/medialibrary/0fc/rgzzw236i0mje1vpbd56s6ub32y6h1rm.pdf" target="_blank" rel="noopener">Сочи Парк Отель · Филадельфия</a> (270 г); <a href="https://magicroll.ru/surgut/rolly-tempura/roll-kaliforniia-tempura" target="_blank" rel="noopener">Magic Roll · Калифорния темпура</a> (295 г); <a href="https://sochiparkhotel.ru/upload/medialibrary/0fc/rgzzw236i0mje1vpbd56s6ub32y6h1rm.pdf" target="_blank" rel="noopener">Сочи Парк Отель · Дракон с угрём</a> (285 г)</p></details><p>В рецептах встречаются пшеница, молоко, рыба, ракообразные, соя и кунжут. Полный состав и возможные следы аллергенов уточняют у кухни перед заказом</p></dialog><dialog id="privacy" class="club-dialog" aria-labelledby="privacyTitle"><div class="modal-head"><h2 id="privacyTitle">Как хранятся данные</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>Номер карты, баланс и текущий вход сохраняются в памяти браузера на этом устройстве. Для новых карт сохраняются отпечаток номера телефона и проверочное значение пароля. SMS не отправляются</p><p>Корзина и корпоративная заявка существуют только на открытой странице. Сайт не передаёт их ресторану. Данные бонусной карты можно удалить, очистив данные сайта в браузере</p></dialog>
+  <dialog id="maxInfo" class="club-dialog" aria-labelledby="maxTitle"><div class="modal-head"><h2 id="maxTitle">Связь в MAX</h2><button class="close-btn" aria-label="Закрыть" data-dismiss>×</button></div><p>Чат ресторана в MAX пока недоступен</p></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js"></script>
 </body>

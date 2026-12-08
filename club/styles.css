@@ -35,7 +35,7 @@ a {
   text-decoration: none;
 }
 
-button, input {
+button, input, textarea, select, option, output {
   font: inherit;
   color: inherit;
 }
@@ -1775,9 +1775,104 @@ section[id] { scroll-margin-top: 112px; }
   .dish-card--active .dish-card__media::before { animation: turn-ring 18s linear infinite; }
   .dish-card--active .dish-card__media::after { animation: turn-ring 24s linear infinite reverse; }
   .holo-podium .podium-orbit {
-    transform-box: view-box;
-    transform-origin: center;
-    animation: spinSlow 36s linear infinite;
+    animation: podium-dashes 30s linear infinite;
   }
-  .holo-podium .podium-orbit--reverse { animation: spinReverse 24s linear infinite; }
+}
+@keyframes podium-dashes {
+  to { stroke-dashoffset: var(--dash-period); }
+}
+@media (max-width: 720px) {
+  .header-inner { min-height: 68px; height: auto; flex-wrap: wrap; padding-block: 8px; }
+  .brand-logo { flex: 1 0 max-content; white-space: nowrap; gap: 8px; }
+  .brand-logo__mark { flex-shrink: 0; width: 26px; height: 26px; }
+  .header-actions { margin-left: auto; }
+}
+#aiModal .modal-card { width:min(100%,520px); }
+.chef-drinks { border:0; padding:0; margin:18px 0; min-width:0; }
+.chef-drinks legend,.chef-form label { font-weight:700; margin-bottom:8px; }
+#chefDrinks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.chef-drink,.chef-plan { border:1px solid #665537; border-radius:14px; padding:12px; }
+.chef-drink { display:grid; grid-template-rows:1fr auto auto; gap:5px; background:#221e18; }
+.chef-drink small,.chef-form small,.chef-plan small { color:#c8bfb0; }
+.chef-counter { display:flex; align-items:center; justify-content:space-between; margin-top:5px; }
+.chef-counter button { background:#312a20; color:var(--gold); border:1px solid #716040; border-radius:9px; width:38px; min-height:40px; font-size:20px; }
+.chef-counter button:disabled { opacity:.4; }
+.chef-form,.chef-plan { display:grid; gap:8px; }
+.chef-form label { margin:0; }
+.chef-form input { width:100%; min-width:0; background:#211f20; color:#fff; border:1px solid #756a55; border-radius:9px; padding:12px; font-size:16px; }
+.chef-form button { margin-top:4px; }
+.chef-status:not(:empty) { margin:16px 0 8px; }
+.chef-plan + .chef-plan { margin-top:10px; }
+.chef-plan h3,.chef-plan ul { margin:0; padding:0; }
+.chef-plan li { display:flex; justify-content:space-between; gap:8px; }
+.chef-plan li b { white-space:nowrap; }
+@media(max-width:360px) {
+  .chef-drink { padding:8px; font-size:14px; }
+  .chef-counter button { width:30px; }
+}
+
+.chef-setting { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 10px; padding:8px 12px; border:1px solid #665537; border-radius:14px; background:#221e18; }
+.chef-setting .chef-counter { margin:0 0 0 auto; gap:4px; font-variant-numeric:tabular-nums; }
+.chef-setting output { min-width:2ch; text-align:center; }
+.chef-setting .chef-counter button { margin:0; }
+.dish-card .desktop-detail { display:none; }
+@media (min-width:960px) {
+  #showcase .carousel-stage { height:502px; padding:10px 0 84px; perspective:1200px; display:flex; align-items:center; }
+  #showcase .carousel-track { height:410px; transform-style:flat; z-index:1; }
+  #showcase .dish-card {
+    width:300px; height:404px; padding:18px 18px 16px; display:flex; flex-direction:column;
+    justify-content:space-between; border:1px solid rgba(240,194,75,.25); border-radius:24px;
+    background:linear-gradient(165deg,rgba(28,26,22,.96),rgba(14,14,17,.98)); box-shadow:none;
+  }
+  #showcase .dish-card:not(.dish-card--active) { filter:brightness(.75); }
+  #showcase .dish-card--active { border-color:rgba(240,194,75,.85); box-shadow:0 20px 50px #000b,0 0 28px #f0c24b26; }
+  #showcase .dish-card>div:first-child { display:block; }
+  #showcase .dish-card__media { width:152px; height:152px; margin:0 auto 10px; }
+  #showcase .dish-card__media img { width:142px; height:142px; object-fit:cover; border:1px solid #f0c24b59; }
+  #showcase .dish-card__media::before { display:block; inset:-6px; width:auto; height:auto; border:1.5px dashed #f0c24b73; background:none; mask:none; }
+  #showcase .dish-card__media::after { display:none; }
+  #showcase .photo-switch { opacity:0; }
+  #showcase .dish-card__media:hover .photo-switch,#showcase .photo-switch:focus-visible { opacity:1; }
+  #showcase .dish-card__badge { display:block; }
+  #showcase .dish-card__name { margin:0 0 3px; padding:0; border:0; font-size:18px; }
+  #showcase .dish-card__meta { padding:0; margin:0 0 6px; color:var(--muted); }
+  #showcase .dish-card__desc { display:-webkit-box; margin:0; }
+  #showcase .dish-card>div:nth-child(2) { padding:0; }
+  #showcase .dish-card__specs { margin:8px 0 10px; }
+  #showcase .holo-podium { z-index:0; }
+}
+
+.hero-discount { position:absolute; bottom:24px; left:8px; max-width:calc(100% - 16px); margin:0; background:#30291a; }
+.hero-discount .pulse-dot { flex-shrink:0; }
+@media (max-width:920px) {
+  .hero__visual { grid-row:4; margin-bottom:48px; }
+  .hero-discount { top:100%; bottom:auto; left:50%; transform:translateX(-50%); width:max-content; max-width:100%; }
+}
+
+.header-actions .club-button { min-height:40px; position:relative; }
+.header-cart { padding-inline:16px; }
+#clubButton { white-space:normal; }
+.contacts-panel__info .contacts-list { margin-top:24px; }
+.contacts-list > div { display:grid; grid-template-columns:minmax(80px,1fr) minmax(0,1.6fr); align-items:baseline; gap:12px; }
+.contacts-list strong { text-align:right; }
+#nutrition .modal-head { position:sticky; top:-1px; background:#1b1916; z-index:1; padding-block:8px; }
+.nutrition-toggle { text-align:left; font:inherit; }
+#reviews .reviews-grid { margin-top:16px; }
+@media (max-width:720px) {
+  .header-actions { max-width:100%; }
+}
+@media (min-width:960px) and (prefers-reduced-motion:no-preference) {
+  #showcase .dish-card--active .dish-card__media::before { animation:spinSlow 16s linear infinite; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .holo-podium .podium-orbit { transform-box:fill-box; transform-origin:center; animation:spinSlow 32s linear infinite; }
+  .holo-podium .podium-orbit--reverse { animation-direction:reverse; animation-duration:24s; }
+}
+
+.review-controls { display:flex; justify-content:center; align-items:center; gap:16px; margin-top:16px; }
+#reviewRange { font-size:13px; color:var(--muted); }
+#reviewList { scroll-margin-top:120px; }
+@media (max-width:720px) {
+  #reviewList { gap:8px; scroll-margin-top:12px; }
+  #reviewList .review-card { padding:12px 14px; gap:6px; }
 }

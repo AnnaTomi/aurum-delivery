@@ -281,7 +281,6 @@ const els = {
   resetFilterBtn: document.getElementById('resetFilterBtn'),
   statCount: document.getElementById('statCount'),
   cartBadge: document.getElementById('cartBadge'),
-  openAiBtn: document.getElementById('openAiBtn'),
   heroAiBtn: document.getElementById('heroAiBtn'),
   contactsAiBtn: document.getElementById('contactsAiBtn'),
   openCartBtn: document.getElementById('openCartBtn'),
@@ -289,9 +288,8 @@ const els = {
   cartModal: document.getElementById('cartModal'),
   deliveryModal: document.getElementById('deliveryModal'),
   aiForm: document.getElementById('aiForm'),
-  aiInput: document.getElementById('aiInput'),
   aiStatusText: document.getElementById('aiStatusText'),
-  aiReplyText: document.getElementById('aiReplyText'),
+
   aiSuggestion: document.getElementById('aiSuggestion'),
   cartList: document.getElementById('cartList'),
   cartFooter: document.getElementById('cartFooter'),
@@ -333,10 +331,12 @@ function renderCarousel() {
         <div class="dish-card__media">
           <img src="${item.image}" alt="${item.name}" loading="lazy" />
           <svg class="serving-dome" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" stroke-width="1"/><path d="M20 60a30 30 0 0 1 60 0M17 61h66M21 66h58M50 30v-4" stroke-width="3"/><circle cx="50" cy="25" r="1.5"/></svg>
+          <span class="dish-card__badge desktop-detail">${item.badge}</span>
           <button type="button" class="photo-switch" aria-pressed="false">Эмблема</button>
         </div>
         <h3 class="dish-card__name">${item.name}</h3>
         <p class="dish-card__meta">${item.categoryLabel} · ${item.kcal}</p>
+        <p class="dish-card__desc desktop-detail">${item.description}</p>
 
       </div>
       <div>
@@ -389,7 +389,8 @@ function updateCarouselPositions() {
   if (!total) return;
 
   const isMobile = window.innerWidth < 640;
-  const stepX = isMobile ? Math.round(window.innerWidth * 0.28) : 238;
+  const wide = window.matchMedia('(min-width: 960px)').matches;
+  const stepX = wide ? 249 : isMobile ? Math.round(window.innerWidth * 0.28) : 238;
 
   cards.forEach((card, index) => {
     let offset = index - state.activeIndex;
@@ -410,14 +411,21 @@ function updateCarouselPositions() {
     const wrapped = Math.abs(previousOffset - offset) > total / 2;
     card.style.transitionDuration = wrapped ? '0s' : '';
     card.dataset.offset = String(offset);
-    const visible = abs <= 1;
-    const distance = Math.sign(offset) * Math.min(abs, 2) * stepX;
-    card.style.opacity = isActive ? '1' : visible ? '0.72' : '0';
+    const visible = abs <= (wide ? 2 : 1);
+    card.inert = !visible;
+    const distance = Math.sign(offset) * Math.min(abs, wide ? 3 : 2) * stepX;
+    card.style.opacity = isActive ? '1' : visible ? (wide ? (abs === 1 ? '0.46' : '0.18') : '0.72') : '0';
     card.style.pointerEvents = visible ? 'auto' : 'none';
     card.style.zIndex = String(10 - abs);
     card.style.left = Math.round((els.carouselTrack.clientWidth - card.offsetWidth) / 2) + 'px';
-    card.style.transform = isActive ? 'none' :
-      `translateX(${distance}px) perspective(1000px) rotateY(${Math.sign(offset) * -10}deg) scale(0.90)`;
+    if (wide) {
+      const angle = offset * -10;
+      const scale = isActive ? 1.034 : abs === 1 ? 0.80 : 0.64;
+      card.style.transform = `translateX(${distance}px) perspective(1000px) rotateY(${angle}deg) scale(${scale})`;
+    } else {
+      card.style.transform = isActive ? 'none' :
+        `translateX(${distance}px) perspective(1000px) rotateY(${Math.sign(offset) * -10}deg) scale(0.90)`;
+    }
   });
 
   dots.forEach((dot, index) => {
@@ -603,80 +611,138 @@ function updateCartUI() {
 
 function openModal(modal) {
   modal.hidden = false;
-  if (modal === els.aiModal && !els.aiSuggestion.childElementCount) runAiChef('до 550 ₽');
 }
 
 function closeModal(modal) {
   modal.hidden = true;
 }
 
-function runAiChef(promptText) {
-  const q = promptText.trim().toLowerCase();
-  if (!q) return;
+const chefDrinks = MENU_ITEMS.filter(item => item.category === 'drink');
+const drinkCounts = new Map(chefDrinks.map(item => [item.id, 0]));
+const drinkPanel = document.getElementById('chefDrinks');
+let chefPlans = [];
 
-  const infoItem = MENU_ITEMS.find(item => q.includes(item.name.toLowerCase()));
-  function answer(title, text) {
-    els.aiStatusText.textContent = title;
-    els.aiReplyText.textContent = text;
-    els.aiSuggestion.innerHTML = '';
-    els.aiSuggestion.hidden = true;
-  }
-  if (/доставк|привез/.test(q)) {
-    answer('Доставка по Казани','Центр и набережная — бесплатно от 990 ₽, спальные районы — от 1 290 ₽ после скидки. Ниже порога — 190 ₽. Ориентир по времени — 30–45 минут');
-    return;
-  }
-  if (/кбжу|калори|состав|ингредиент/.test(q)) {
-    if (infoItem) answer(infoItem.name, infoItem.description+' Ориентир: '+infoItem.kcal+' · '+infoItem.macros);
-    else answer('О каком блюде рассказать?', 'Напишите название из меню, например «Состав Пепперони»');
-    return;
-  }
-  const budgetMatch = q.match(/(?:до|бюджет(?:ом)?|не дороже|не больше)\s*(\d+(?:[ \u00a0]\d{3})*)/u)
-    || q.match(/(\d+(?:[ \u00a0]\d{3})*)\s*(?:₽|руб)/u);
-  const ceiling = budgetMatch ? Number(budgetMatch[1].replace(/\s/g, '')) : Infinity;
-  const noFish = /без\s+(рыб|лосос)|не ем рыбу/u.test(q);
-  const noMeat = /без\s+мяса|вегетариан/u.test(q);
-  const mild = /неостр|не\s+остр|без\s+остр/u.test(q);
-  const tastes = [
-    [/компан|комбо|сет/u, item => item.category === 'combo'],
-    [/напит|пить|лимонад|морс/u, item => item.category === 'drink'],
-    [/горяч/u, item => ['pizza', 'wok'].includes(item.category)],
-    [/пицц/u, item => item.category === 'pizza'],
-    [/остр/u, item => /остр|спайс/u.test(item.tags.join(' ') + item.name.toLowerCase())],
-    [/сыр/u, item => item.id === 'quattro-formaggi'],
-    [/вок|лапш|сытн/u, item => item.category === 'wok'],
-    [/лосос|рыб/u, item => /лосос/u.test(item.tags.join(' '))],
-    [/ролл|суши/u, item => item.category === 'sushi'],
-    [/кревет|морепродукт|рис/u, item => item.id === 'tyahan-seafood']
+drinkPanel.innerHTML = chefDrinks.map(item => `
+  <div class="chef-drink">
+    <strong>${item.name}</strong><small>${item.weight} · ${item.price} ₽</small>
+    <div class="chef-counter" data-drink="${item.id}">
+      <button type="button" data-step="-1" aria-label="Убрать бутылку: ${item.name}" disabled>−</button>
+      <output aria-label="Бутылок: ${item.name}">0</output>
+      <button type="button" data-step="1" aria-label="Добавить бутылку: ${item.name}">+</button>
+    </div>
+  </div>`).join('');
+
+drinkPanel.addEventListener('click', event => {
+  const button = event.target.closest('[data-step]');
+  if (!button) return;
+  const counter = button.closest('[data-drink]');
+  const id = counter.dataset.drink;
+  const count = Math.max(0, drinkCounts.get(id) + Number(button.dataset.step));
+  drinkCounts.set(id, count);
+  counter.querySelector('output').value = count;
+  counter.querySelector('[data-step="-1"]').disabled = count === 0;
+  if (els.aiStatusText.textContent) runAiChef();
+});
+
+function clearChefPlans() {
+  chefPlans = [];
+  els.aiSuggestion.replaceChildren();
+  els.aiSuggestion.hidden = true;
+  els.aiStatusText.textContent = '';
+}
+
+els.aiForm.addEventListener('click', event => {
+  const button = event.target.closest('[data-direction]');
+  if (!button) return;
+  const counter = button.closest('[data-setting]');
+  const output = counter.querySelector('output');
+  const min = Number(counter.dataset.min);
+  const delta = Number(button.dataset.direction) * Number(counter.dataset.stepSize);
+  const next = Math.max(min, Number(output.value) + delta);
+  output.value = String(next);
+  counter.querySelector('[data-direction="-1"]').disabled = next === min;
+  if (els.aiStatusText.textContent) runAiChef();
+});
+
+function runAiChef() {
+  clearChefPlans();
+  const people = Number(document.getElementById('guestsCount').value);
+  const budget = Number(document.getElementById('budgetCount').value);
+  const drinks = chefDrinks.filter(item => drinkCounts.get(item.id)).map(item => ({item, qty:drinkCounts.get(item.id)}));
+  const drinksCost = drinks.reduce((sum, {item, qty}) => sum + item.price * qty, 0);
+  const groups = [
+    ['Ассорти на компанию', 'mixed'], ['Пицца', 'pizza'], ['Роллы', 'sushi'],
+    ['Горячий вок', 'wok'], ['Готовые сеты', 'combo']
   ];
-  const positiveQuery = q.replace(/без\s+(?:рыб\S*|лосос\S*)|не ем рыбу/gu, '');
-  const preferences = tastes.filter(([pattern]) => pattern.test(positiveQuery.replace(/неостр\S*|не\s+остр\S*|без\s+остр\S*/gu,'')));
-  if (!preferences.length && !budgetMatch && !noFish && !noMeat && !mild && !infoItem) {
-    answer('Уточните пожелания','Попробуйте «роллы до 700 ₽», «острое», «состав Пепперони» или нажмите одну из подборок');
+  let lowest = Infinity;
+  for (const [title, category] of groups) {
+    const menu = MENU_ITEMS.filter(item => category === 'mixed'
+      ? ['pizza', 'sushi', 'wok'].includes(item.category)
+      : item.category === category);
+    let best;
+    function consider(food, grams, cost) {
+      if (grams < people * 260) return;
+      const subtotal = cost + drinksCost;
+      const fee = subtotal >= Number(deliveryZone.value) ? 0 : DELIVERY_FEE;
+      const total = subtotal + fee;
+      lowest = Math.min(lowest, cost);
+      if (cost > budget) return;
+      const repeats = food.reduce((sum, line) => sum + line.qty - 1, 0);
+      // Avoid adding unnecessary dishes just to increase variety.
+      const distance = Math.abs(grams / people - 350);
+      const rank = [Math.max(0, grams / people - 520), repeats, -food.length, distance, cost];
+      const difference = best && rank.findIndex((value, i) => value !== best.rank[i]);
+      if (!best || (difference >= 0 && rank[difference] < best.rank[difference])) {
+        best = {title, lines:[...food, ...drinks], foodCost:cost, total, fee, grams, rank};
+      }
+    }
+    function choose(start, selected, grams, cost) {
+      if (selected.length && (category !== 'mixed' || new Set(selected.map(item => item.category)).size > 1)) {
+        const food = selected.map(item => ({item, qty:1}));
+        consider(food, grams, cost);
+        if (grams < people * 260) {
+          for (const line of food) {
+            const extra = Math.ceil((people * 260 - grams) / parseInt(line.item.weight));
+            consider(food.map(entry => entry === line ? {...line, qty:1 + extra} : entry),
+              grams + extra * parseInt(line.item.weight), cost + extra * line.item.price);
+          }
+        }
+      }
+      if (selected.length >= people || grams >= people * 520) return;
+      for (let i = start; i < menu.length; i++) {
+        const item = menu[i];
+        choose(i + 1, [...selected, item], grams + parseInt(item.weight), cost + item.price);
+      }
+    }
+    choose(0, [], 0, 0);
+    if (best) chefPlans.push(best);
+  }
+  chefPlans.sort((a, b) => a.rank[1] - b.rank[1] || a.rank[2] - b.rank[2]);
+  const money = n => n.toLocaleString('ru-RU') + ' ₽';
+  if (!chefPlans.length) {
+    els.aiStatusText.textContent = 'Для этой компании блюда обойдутся минимум в ' + money(lowest);
     return;
   }
-  const picks = MENU_ITEMS.filter(item =>
-    (!infoItem || infoItem.id === item.id) && item.price <= ceiling &&
-    (!noFish || ['pizza', 'drink'].includes(item.category) || ['wok-chicken', 'funchoza-beef'].includes(item.id)) &&
-    (!noMeat || ['quattro-formaggi', 'margarita-gourmet'].includes(item.id)) &&
-    (!mild || !item.tags.includes('острое')) &&
-    preferences.every(([, matches]) => matches(item))
-  ).slice(0, 3);
-
-  els.aiStatusText.textContent = picks.length ? 'Подходит к вашему запросу' : 'Подходящих блюд нет';
-  els.aiReplyText.textContent = picks.length ? 'Выберите блюдо, чтобы добавить в корзину' : 'Попробуйте изменить сумму или выбрать другую категорию';
-  els.aiSuggestion.hidden = !picks.length;
-  els.aiSuggestion.innerHTML = picks.map(item => `
-    <div class="ai-option">
-      <div><strong>${item.name}</strong><small>${item.weight} · ${item.price} ₽</small></div>
-      <button class="gold-outline-btn" data-pick="${item.id}">В корзину</button>
-    </div>`).join('');
+  els.aiStatusText.textContent = 'Гостей — ' + people + ' · на блюда ' + money(budget);
+  els.aiSuggestion.hidden = false;
+  els.aiSuggestion.innerHTML = chefPlans.map((plan, index) => `<article class="chef-plan">
+    <h3>${plan.title}</h3>
+    <ul>${plan.lines.map(({item,qty}) => `<li><span>${item.name}</span><b>× ${qty}</b></li>`).join('')}</ul>
+    <small>≈ ${Math.round(plan.grams / people)} г еды на человека</small>
+    <small>Блюда ${money(plan.foodCost)}${drinksCost ? ` · напитки ${money(drinksCost)}` : ''} · доставка ${money(plan.fee)}</small>
+    <button class="gold-outline-btn" data-plan="${index}">В корзину · ${money(plan.total)}</button>
+  </article>`).join('');
 }
 
 els.aiSuggestion.addEventListener('click', event => {
-  const button = event.target.closest('[data-pick]');
+  const button = event.target.closest('[data-plan]');
   if (!button) return;
-  addToCart(button.dataset.pick);
+  for (const {item, qty} of chefPlans[Number(button.dataset.plan)].lines) {
+    state.cart[item.id] = (state.cart[item.id] || 0) + qty;
+  }
+  updateCartUI();
   closeModal(els.aiModal);
+  openModal(els.cartModal);
 });
 
 // События
@@ -752,7 +818,7 @@ document.querySelectorAll('[data-quick-add]').forEach((btn) => {
 });
 
 // Модалки
-[els.openAiBtn, els.heroAiBtn, els.contactsAiBtn].forEach((btn) => {
+[els.heroAiBtn, els.contactsAiBtn].forEach((btn) => {
   btn.addEventListener('click', () => openModal(els.aiModal));
 });
 els.openCartBtn.addEventListener('click', () => openModal(els.cartModal));
@@ -771,13 +837,11 @@ document.querySelectorAll('[data-close-modal]').forEach((btn) => {
 
 els.aiForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  runAiChef(els.aiInput.value);
-  els.aiInput.value = '';
+  runAiChef();
+  els.aiStatusText.scrollIntoView({block: 'nearest'});
 });
 
-document.querySelectorAll('[data-ai-prompt]').forEach((chip) => {
-  chip.addEventListener('click', () => runAiChef(chip.dataset.aiPrompt));
-});
+deliveryZone.addEventListener('change', clearChefPlans);
 
 els.cartList.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-qty-id]');
@@ -803,7 +867,7 @@ els.checkoutForm.addEventListener('submit', (e) => {
   els.promoInput.value = '';
   updateCartUI();
   closeModal(els.cartModal);
-  showToast(member ? 'Демозаказ завершён · начислено ' + bonus.earned + ' бонусов' : 'Демозаказ завершён. Спасибо, что попробовали!');
+  showToast(member ? 'Расчёт завершён · начислено ' + bonus.earned + ' бонусов' : 'Расчёт завершён');
   els.checkoutForm.reset();
 });
 
@@ -826,7 +890,7 @@ function refreshMember() {
   const member = currentMember();
   byId('clubGuest').hidden = Boolean(member);
   byId('clubMember').hidden = !member;
-  byId('clubButton').textContent = member ? 'Бонусы · ' + member.balance : 'Бонусы / Войти';
+  byId('clubButton').textContent = member ? 'Бонусы · ' + member.balance : 'Зарегистрироваться и получить бонус';
   byId('memberId').textContent = member ? clubData.active : '';
   byId('balance').textContent = member ? member.balance : '';
 }
@@ -908,7 +972,7 @@ corpForm.addEventListener('submit', e => {
   e.preventDefault();
   const date = new Date(corpForm.elements.day.value+'T12:00:00').toLocaleDateString('ru-RU');
   const note = corpForm.elements.note.value.trim();
-  byId('corpResult').textContent = 'Демозаявка подготовлена на '+date+' · гостей: '+corpForm.elements.guests.value+(note?' · '+note:'')+'. В ресторан ничего не отправлено';
+  byId('corpResult').textContent = 'Заявка подготовлена на '+date+' · гостей: '+corpForm.elements.guests.value+(note?' · '+note:'')+'. В ресторан ничего не отправлено';
 });
 document.querySelectorAll('[data-footer-filter]').forEach(link => link.addEventListener('click', () => {
   state.search = ''; els.searchInput.value = ''; setFilter(link.dataset.footerFilter);
@@ -939,3 +1003,47 @@ els.statCount.textContent = String(MENU_ITEMS.length);
 renderCarousel();
 renderCatalog();
 updateCartUI();
+
+const nutritionDialog = byId('nutrition');
+nutritionDialog.addEventListener('click', event => {
+  if (event.target !== nutritionDialog) return;
+  const rect = nutritionDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) nutritionDialog.close();
+});
+
+const promoCards = document.querySelectorAll('.promo-card');
+function selectPromo(event) {
+  promoCards.forEach(card => card.classList.toggle('promo-card--highlight', card === event.currentTarget));
+}
+promoCards.forEach(card => {
+  card.addEventListener('click', selectPromo);
+  card.addEventListener('focusin', selectPromo);
+});
+
+const reviewList = byId('reviewList');
+const reviews = Array.from(reviewList.children);
+const reviewPageSize = 3;
+let reviewStart = 0;
+
+function showReviews() {
+  const end = Math.min(reviewStart + reviewPageSize, reviews.length);
+  reviews.forEach((card, index) => {
+    card.hidden = index < reviewStart || index >= end;
+  });
+  byId('reviewRange').textContent = `${reviewStart + 1}–${end} из ${reviews.length}`;
+  byId('moreReviews').textContent = end === reviews.length ? 'К первым отзывам ↺' : 'Посмотреть больше →';
+}
+
+if (reviews.length > reviewPageSize) {
+  showReviews();
+  document.querySelector('.review-controls').hidden = false;
+  byId('moreReviews').addEventListener('click', () => {
+    const lastStart = reviews.length - reviewPageSize;
+    reviewStart = reviewStart === lastStart ? 0 : Math.min(reviewStart + reviewPageSize, lastStart);
+    showReviews();
+    if (reviewList.getBoundingClientRect().bottom < window.innerHeight && reviewList.getBoundingClientRect().top < 0) {
+      reviewList.scrollIntoView({block:'start', behavior:'instant'});
+    }
+  });
+}
